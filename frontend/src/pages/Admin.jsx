@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
 import { CLASSES, SCHOOLS } from "../constants";
@@ -59,12 +60,20 @@ export default function Admin() {
   const [classSuccess, setClassSuccess] = useState(false);
   const [savingClass, setSavingClass] = useState(false);
 
+  // Clear results
+  const [clearClass, setClearClass] = useState("");
+  const [clearSubject, setClearSubject] = useState("");
+  const [clearStatus, setClearStatus] = useState("");
+  const [clearing, setClearing] = useState(false);
+
   useEffect(() => {
     loadStudents();
   }, []);
 
   async function loadStudents() {
     setLoading(true);
+    setError("");
+
     try {
       const data = await api.getAdminStudents();
       setStudents(data.students);
@@ -72,6 +81,41 @@ export default function Admin() {
       setError(err.message);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleClearResults(e) {
+    e.preventDefault();
+    setClearStatus("");
+
+    if (!clearClass || !clearSubject) {
+      setClearStatus("Please select both a class and a subject.");
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete all ${clearSubject.toUpperCase()} test results for ${clearClass}?\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setClearing(true);
+
+    try {
+      const result = await api.adminClearResults(
+        clearClass,
+        clearSubject
+      );
+
+      setClearStatus(
+        `Success! ${result.deleted} result record(s) deleted for ${clearClass} - ${clearSubject.toUpperCase()}.`
+      );
+
+      await loadStudents();
+    } catch (err) {
+      setClearStatus(`Failed to clear results: ${err.message}`);
+    } finally {
+      setClearing(false);
     }
   }
 
@@ -100,6 +144,7 @@ export default function Admin() {
     e.preventDefault();
     setResetting(true);
     setResetStatus("");
+
     try {
       await api.adminResetPassword(userId, newPassword);
       setResetStatus("Password updated. Tell the student their new password directly.");
@@ -124,11 +169,14 @@ export default function Admin() {
     e.preventDefault();
     setSavingClass(true);
     setClassStatus("");
+
     try {
       await api.adminSetClass(userId, newClass);
+
       setStudents((prev) =>
         prev.map((s) => (s.id === userId ? { ...s, class_name: newClass } : s))
       );
+
       setClassStatus("Class updated.");
       setClassSuccess(true);
     } catch (err) {
@@ -141,6 +189,7 @@ export default function Admin() {
 
   const grouped = useMemo(() => {
     const query = search.trim().toLowerCase();
+
     const filtered = query
       ? students.filter(
           (s) =>
@@ -154,12 +203,17 @@ export default function Admin() {
     groups["Unassigned"] = [];
 
     for (const s of filtered) {
-      const key = s.school_name && SCHOOLS.includes(s.school_name) ? s.school_name : "Unassigned";
+      const key = s.school_name && SCHOOLS.includes(s.school_name)
+        ? s.school_name
+        : "Unassigned";
+
       groups[key].push(s);
     }
 
     for (const key of Object.keys(groups)) {
-      groups[key].sort((a, b) => (a.class_name || "").localeCompare(b.class_name || ""));
+      groups[key].sort((a, b) =>
+        (a.class_name || "").localeCompare(b.class_name || "")
+      );
     }
 
     return groups;
@@ -177,9 +231,63 @@ export default function Admin() {
             {students.length} registered student{students.length === 1 ? "" : "s"}, grouped by school.
           </p>
         </div>
+
         <button className="secondary-btn" onClick={() => downloadCsv(students)}>
           Export all scores (CSV)
         </button>
+      </div>
+
+      {/* CLEAR TEST RESULTS */}
+      <div className="admin-reset-section">
+        <h2>Clear Test Results</h2>
+
+        <p>
+          Remove recorded test results for a particular class and subject.
+          Student accounts and other results will not be affected.
+        </p>
+
+        <form
+          className="admin-reset-form"
+          onSubmit={handleClearResults}
+        >
+          <select
+            value={clearClass}
+            onChange={(e) => setClearClass(e.target.value)}
+            required
+          >
+            <option value="">Select class</option>
+            {CLASSES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={clearSubject}
+            onChange={(e) => setClearSubject(e.target.value)}
+            required
+          >
+            <option value="">Select subject</option>
+            <option value="math">Mathematics</option>
+            <option value="physics">Physics</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="biology">Biology</option>
+          </select>
+
+          <button
+            type="submit"
+            disabled={clearing || !clearClass || !clearSubject}
+          >
+            {clearing ? "Clearing..." : "Clear Selected Results"}
+          </button>
+        </form>
+
+        {clearStatus && (
+          <p className={clearStatus.startsWith("Success") ? "saved-msg" : "error"}>
+            {clearStatus}
+          </p>
+        )}
       </div>
 
       <input
@@ -192,11 +300,15 @@ export default function Admin() {
 
       {Object.entries(grouped).map(([school, group]) => {
         if (group.length === 0) return null;
+
         const collapsed = collapsedSchools[school];
 
         return (
           <div key={school} className="school-group">
-            <button className="school-group-header" onClick={() => toggleSchoolCollapse(school)}>
+            <button
+              className="school-group-header"
+              onClick={() => toggleSchoolCollapse(school)}
+            >
               <span>{collapsed ? "▶" : "▼"} {school}</span>
               <span className="school-group-count">{group.length}</span>
             </button>
@@ -212,20 +324,27 @@ export default function Admin() {
                       <th>Signed up</th>
                     </tr>
                   </thead>
+
                   <tbody>
                     {group.map((s) => (
                       <React.Fragment key={s.id}>
-                        <tr onClick={() => toggleExpand(s.id)} className="admin-row">
+                        <tr
+                          onClick={() => toggleExpand(s.id)}
+                          className="admin-row"
+                        >
                           <td>{s.username}</td>
                           <td>{s.class_name || "—"}</td>
                           <td>{s.phone_number || "—"}</td>
                           <td>{new Date(s.created_at).toLocaleDateString()}</td>
                         </tr>
+
                         {expandedId === s.id && (
                           <tr>
                             <td colSpan={4} className="admin-expand-cell">
                               {s.attempts.length === 0 ? (
-                                <p className="admin-no-attempts">No tests taken yet.</p>
+                                <p className="admin-no-attempts">
+                                  No tests taken yet.
+                                </p>
                               ) : (
                                 <table className="admin-subtable">
                                   <thead>
@@ -235,6 +354,7 @@ export default function Admin() {
                                       <th>Date</th>
                                     </tr>
                                   </thead>
+
                                   <tbody>
                                     {s.attempts.map((a, idx) => (
                                       <tr key={idx}>
@@ -251,6 +371,7 @@ export default function Admin() {
 
                               <div className="admin-reset-section">
                                 <p className="admin-section-label">Password</p>
+
                                 {resetForId === s.id ? (
                                   <form
                                     className="admin-reset-form"
@@ -265,9 +386,11 @@ export default function Admin() {
                                       required
                                       onClick={(e) => e.stopPropagation()}
                                     />
+
                                     <button type="submit" disabled={resetting}>
                                       {resetting ? "Saving..." : "Set new password"}
                                     </button>
+
                                     <button
                                       type="button"
                                       className="secondary-btn"
@@ -290,6 +413,7 @@ export default function Admin() {
                                     Reset password
                                   </button>
                                 )}
+
                                 {resetForId === s.id && resetStatus && (
                                   <p className={resetSuccess ? "saved-msg" : "error"}>
                                     {resetStatus}
@@ -299,6 +423,7 @@ export default function Admin() {
 
                               <div className="admin-reset-section">
                                 <p className="admin-section-label">Class</p>
+
                                 {classForId === s.id ? (
                                   <form
                                     className="admin-reset-form"
@@ -313,15 +438,18 @@ export default function Admin() {
                                       <option value="" disabled>
                                         Select class
                                       </option>
+
                                       {CLASSES.map((c) => (
                                         <option key={c} value={c}>
                                           {c}
                                         </option>
                                       ))}
                                     </select>
+
                                     <button type="submit" disabled={savingClass}>
                                       {savingClass ? "Saving..." : "Set class"}
                                     </button>
+
                                     <button
                                       type="button"
                                       className="secondary-btn"
@@ -344,6 +472,7 @@ export default function Admin() {
                                     Change class
                                   </button>
                                 )}
+
                                 {classForId === s.id && classStatus && (
                                   <p className={classSuccess ? "saved-msg" : "error"}>
                                     {classStatus}

@@ -1,3 +1,4 @@
+
 const API_BASE = "https://testsprint.onrender.com/api";
 
 function getToken() {
@@ -33,6 +34,8 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  // --- Authentication ---
+
   signup: (username, password) =>
     request("/auth/signup", {
       method: "POST",
@@ -44,6 +47,27 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ username, password }),
     }),
+
+  getProfile: () =>
+    request("/auth/profile"),
+
+  updateProfile: (class_name, school_name, phone_number) =>
+    request("/auth/profile", {
+      method: "PUT",
+      body: JSON.stringify({
+        class_name,
+        school_name,
+        phone_number,
+      }),
+    }),
+
+  promoteAdmin: (adminSecret) =>
+    request("/auth/promote-admin", {
+      method: "POST",
+      body: JSON.stringify({ adminSecret }),
+    }),
+
+  // --- Quiz ---
 
   getQuizSubjects: () =>
     request("/quiz/subjects"),
@@ -66,24 +90,7 @@ export const api = {
   getLeaderboard: (subject) =>
     request(`/quiz/leaderboard/${subject}`),
 
-  getProfile: () =>
-    request("/auth/profile"),
-
-  updateProfile: (class_name, school_name, phone_number) =>
-    request("/auth/profile", {
-      method: "PUT",
-      body: JSON.stringify({
-        class_name,
-        school_name,
-        phone_number,
-      }),
-    }),
-
-  promoteAdmin: (adminSecret) =>
-    request("/auth/promote-admin", {
-      method: "POST",
-      body: JSON.stringify({ adminSecret }),
-    }),
+  // --- Admin: Students ---
 
   getAdminStudents: () =>
     request("/admin/students"),
@@ -109,7 +116,18 @@ export const api = {
       body: JSON.stringify({ schoolName }),
     }),
 
-  // --- Notes (student-facing) ---
+  // --- Admin: Clear Test Results ---
+
+  adminClearResults: (className, subject) =>
+    request("/admin/results", {
+      method: "DELETE",
+      body: JSON.stringify({
+        className,
+        subject,
+      }),
+    }),
+
+  // --- Notes: Student-facing ---
 
   getNoteSubjects: () =>
     request("/notes/subjects"),
@@ -120,7 +138,7 @@ export const api = {
   getNote: (subject, noteId) =>
     request(`/notes/${subject}/${noteId}`),
 
-  // --- Notes (admin management) ---
+  // --- Notes: Admin management ---
 
   adminGetNotes: (classFilter, subjectFilter) => {
     const params = new URLSearchParams();
@@ -173,7 +191,7 @@ export const api = {
       method: "DELETE",
     }),
 
-  // --- Videos (student-facing) ---
+  // --- Videos: Student-facing ---
 
   getVideoSubjects: () =>
     request("/videos/subjects"),
@@ -184,7 +202,7 @@ export const api = {
   getVideo: (subject, videoId) =>
     request(`/videos/${subject}/${videoId}`),
 
-  // --- Videos (admin management) ---
+  // --- Videos: Admin management ---
 
   adminGetVideos: (classFilter, subjectFilter) => {
     const params = new URLSearchParams();
@@ -246,7 +264,7 @@ export const api = {
       method: "DELETE",
     }),
 
-  // --- Local storage ---
+  // --- Local Storage ---
 
   saveToken: (
     token,
@@ -257,14 +275,17 @@ export const api = {
   ) => {
     localStorage.setItem("token", token);
     localStorage.setItem("username", username);
+
     localStorage.setItem(
       "isAdmin",
       isAdmin ? "true" : "false"
     );
+
     localStorage.setItem(
       "userClass",
       className || ""
     );
+
     localStorage.setItem(
       "userSchool",
       schoolName || ""
