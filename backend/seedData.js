@@ -815,69 +815,370 @@ module.exports = {
       }
     ],
 
-    chemistry: [
-      { question_text: "Which of the following is a physical change?", option_a: "Burning paper", option_b: "Rusting iron", option_c: "Melting ice", option_d: "Digesting food", correct_option: "C" },
-      { question_text: "The smallest particle of an element that retains its chemical properties is called:", option_a: "Molecule", option_b: "Atom", option_c: "Ion", option_d: "Electron", correct_option: "B" },
-      { question_text: "Which subatomic particle has no electrical charge?", option_a: "Electron", option_b: "Proton", option_c: "Neutron", option_d: "Positron", correct_option: "C" },
-      { question_text: "The mass number of an atom is equal to the:", option_a: "Number of electrons only", option_b: "Number of protons only", option_c: "Sum of protons and neutrons", option_d: "Sum of electrons and protons", correct_option: "C" },
-      { question_text: "Which of the following is an alkali metal?", option_a: "Calcium", option_b: "Magnesium", option_c: "Sodium", option_d: "Aluminium", correct_option: "C" },
-      { question_text: "The valency of oxygen is:", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B" },
-      { question_text: "Which of the following is a compound?", option_a: "Iron", option_b: "Air", option_c: "Water", option_d: "Sulphur", correct_option: "C" },
-      { question_text: "The chemical formula for calcium carbonate is:", option_a: "CaCO₃", option_b: "CaO", option_c: "Ca(OH)₂", option_d: "CaSO₄", correct_option: "A" },
-      { question_text: "The relative atomic mass of carbon is:", option_a: "6", option_b: "8", option_c: "12", option_d: "14", correct_option: "C" },
-      { question_text: "Avogadro's constant is approximately:", option_a: "6.02 × 10²³", option_b: "3.00 × 10⁸", option_c: "9.81", option_d: "1.60 × 10⁻¹⁹", correct_option: "A" },
-      { question_text: "How many moles are present in 36 g of water (H₂O = 18)?", option_a: "1 mole", option_b: "2 moles", option_c: "3 moles", option_d: "4 moles", correct_option: "B" },
-      { question_text: "What is the molar mass of carbon dioxide (CO₂)?", option_a: "28 g/mol", option_b: "32 g/mol", option_c: "40 g/mol", option_d: "44 g/mol", correct_option: "D" },
-      { question_text: "Which gas turns limewater milky?", option_a: "Oxygen", option_b: "Nitrogen", option_c: "Carbon dioxide", option_d: "Hydrogen", correct_option: "C" },
-      { question_text: "Which indicator turns red in acidic solutions?", option_a: "Blue litmus paper", option_b: "Red litmus paper", option_c: "Phenolphthalein", option_d: "Methyl orange in alkali", correct_option: "A" },
-      { question_text: "A solution with pH 3 is:", option_a: "Neutral", option_b: "Acidic", option_c: "Alkaline", option_d: "Amphoteric", correct_option: "B" },
-      { question_text: "The process of losing electrons is known as:", option_a: "Reduction", option_b: "Oxidation", option_c: "Neutralization", option_d: "Hydrolysis", correct_option: "B" },
-      { question_text: "Which of the following is an example of an oxidation reaction?", option_a: "Rusting of iron", option_b: "Freezing water", option_c: "Melting wax", option_d: "Boiling ethanol", correct_option: "A" },
-      { question_text: "The gas produced when zinc reacts with dilute hydrochloric acid is:", option_a: "Oxygen", option_b: "Carbon dioxide", option_c: "Hydrogen", option_d: "Chlorine", correct_option: "C" },
-      { question_text: "The empirical formula of glucose (C₆H₁₂O₆) is:", option_a: "CH₂O", option_b: "C₂H₄O₂", option_c: "CHO", option_d: "C₃H₆O₃", correct_option: "A" },
-      { question_text: "Which type of bond is formed by the transfer of electrons?", option_a: "Covalent bond", option_b: "Metallic bond", option_c: "Ionic bond", option_d: "Coordinate bond", correct_option: "C" },
-      { question_text: "The oxidation number of oxygen in most compounds is:", option_a: "-2", option_b: "+2", option_c: "-1", option_d: "+1", correct_option: "A" },
-      { question_text: "Which of the following is a strong acid?", option_a: "Ethanoic acid", option_b: "Carbonic acid", option_c: "Hydrochloric acid", option_d: "Citric acid", correct_option: "C" },
-      { question_text: "The process by which a solid changes directly into a gas is called:", option_a: "Condensation", option_b: "Evaporation", option_c: "Sublimation", option_d: "Fusion", correct_option: "C" },
-      { question_text: "Which of the following methods can be used to separate crude oil into fractions?", option_a: "Filtration", option_b: "Fractional distillation", option_c: "Chromatography", option_d: "Evaporation", correct_option: "B" },
-      { question_text: "The main constituent of natural gas is:", option_a: "Ethane", option_b: "Methane", option_c: "Propane", option_d: "Butane", correct_option: "B" },
-      { question_text: "The functional group present in alcohols is:", option_a: "-COOH", option_b: "-OH", option_c: "-CHO", option_d: "-NH₂", correct_option: "B" },
-      { question_text: "Which hydrocarbon is an alkene?", option_a: "Methane", option_b: "Ethane", option_c: "Ethene", option_d: "Propane", correct_option: "C" },
-      { question_text: "What is the IUPAC name of CH₄?", option_a: "Ethane", option_b: "Methane", option_c: "Propane", option_d: "Butane", correct_option: "B" },
-      { question_text: "The catalyst commonly used in the Haber process is:", option_a: "Copper", option_b: "Iron", option_c: "Nickel", option_d: "Platinum", correct_option: "B" },
-      { question_text: "Which of the following gases is responsible for acid rain?", option_a: "Hydrogen", option_b: "Nitrogen", option_c: "Sulphur dioxide", option_d: "Helium", correct_option: "C" }
+    Chemistry: [
+      {
+        question_text: "Which of the following is the general formula of alkanes?",
+        option_a: "CnH2n",
+        option_b: "CnH2n+2",
+        option_c: "CnH2n-2",
+        option_d: "CnHn",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "What is the molecular formula of methane?",
+        option_a: "CH4",
+        option_b: "C2H4",
+        option_c: "C2H2",
+        option_d: "C2H6",
+        correct_option: "A",
+        marks: 2
+      },
+      {
+        question_text: "Which method is commonly used to prepare methane in the laboratory?",
+        option_a: "Hydrogenation of ethene",
+        option_b: "Decarboxylation of sodium ethanoate with soda lime",
+        option_c: "Dehydration of ethanol",
+        option_d: "Hydration of ethyne",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The reaction between methane and chlorine in the presence of sunlight is an example of:",
+        option_a: "Addition",
+        option_b: "Esterification",
+        option_c: "Substitution",
+        option_d: "Polymerisation",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "What is the IUPAC name of CH3CH2CH3?",
+        option_a: "Ethane",
+        option_b: "Propane",
+        option_c: "Butane",
+        option_d: "Propene",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which of the following compounds is an alkene?",
+        option_a: "C2H6",
+        option_b: "C3H8",
+        option_c: "C2H4",
+        option_d: "CH4",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "The characteristic feature of alkenes is the presence of:",
+        option_a: "A carbon-carbon single bond only",
+        option_b: "A carbon-carbon double bond",
+        option_c: "A carbon-carbon triple bond",
+        option_d: "An oxygen-hydrogen bond",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which reagent is used to test for unsaturation in hydrocarbons?",
+        option_a: "Limewater",
+        option_b: "Bromine water",
+        option_c: "Sodium hydroxide",
+        option_d: "Dilute hydrochloric acid",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "What is the molecular formula of ethyne?",
+        option_a: "C2H6",
+        option_b: "C2H4",
+        option_c: "C2H2",
+        option_d: "CH4",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Benzene is classified as:",
+        option_a: "An aliphatic hydrocarbon",
+        option_b: "An aromatic hydrocarbon",
+        option_c: "An alcohol",
+        option_d: "An alkanoic acid",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "What is the molecular formula of benzene?",
+        option_a: "C6H6",
+        option_b: "C6H12",
+        option_c: "C6H14",
+        option_d: "C5H6",
+        correct_option: "A",
+        marks: 2
+      },
+      {
+        question_text: "Which functional group is present in alkanols?",
+        option_a: "–COOH",
+        option_b: "–CHO",
+        option_c: "–OH",
+        option_d: "–COO–",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "The general formula of monohydric alkanols is:",
+        option_a: "CnH2n+2",
+        option_b: "CnH2n+1OH",
+        option_c: "CnH2n-2",
+        option_d: "CnH2nO2",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which of the following is a primary alkanol?",
+        option_a: "Propan-2-ol",
+        option_b: "Butan-2-ol",
+        option_c: "Ethanol",
+        option_d: "2-methylpropan-2-ol",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Which functional group characterises alkanoic acids?",
+        option_a: "–OH",
+        option_b: "–COOH",
+        option_c: "–NH2",
+        option_d: "–CHO",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The reaction between an alkanoic acid and an alkanol produces:",
+        option_a: "An alkane and water",
+        option_b: "An alkanoate and water",
+        option_c: "An alkene and hydrogen",
+        option_d: "An amine and oxygen",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Fats and oils are chemically classified as:",
+        option_a: "Proteins",
+        option_b: "Carbohydrates",
+        option_c: "Esters",
+        option_d: "Amines",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "The process by which fats or oils react with an alkali to produce soap is called:",
+        option_a: "Hydrogenation",
+        option_b: "Saponification",
+        option_c: "Fermentation",
+        option_d: "Polymerisation",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which type of polymer can be softened by heating and reshaped?",
+        option_a: "Thermosetting polymer",
+        option_b: "Thermoplastic polymer",
+        option_c: "Natural rubber only",
+        option_d: "Protein polymer",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which test is commonly used to identify reducing sugars such as glucose?",
+        option_a: "Biuret test",
+        option_b: "Benedict's test",
+        option_c: "Millon's test",
+        option_d: "Iodine test",
+        correct_option: "B",
+        marks: 2
+      }
     ],
-    biology: [
-      { question_text: "Which of the following is found in plant cells but absent in animal cells?", option_a: "Cell membrane", option_b: "Nucleus", option_c: "Cell wall", option_d: "Mitochondrion", correct_option: "C" },
-      { question_text: "The movement of water molecules from a region of high concentration to low concentration through a selectively permeable membrane is called:", option_a: "Diffusion", option_b: "Osmosis", option_c: "Transpiration", option_d: "Active transport", correct_option: "B" },
-      { question_text: "Which part of the plant absorbs water and mineral salts from the soil?", option_a: "Stem", option_b: "Leaves", option_c: "Root hairs", option_d: "Flowers", correct_option: "C" },
-      { question_text: "The green pigment responsible for photosynthesis is called:", option_a: "Carotene", option_b: "Chlorophyll", option_c: "Melanin", option_d: "Xanthophyll", correct_option: "B" },
-      { question_text: "Which process releases energy from food in living cells?", option_a: "Photosynthesis", option_b: "Respiration", option_c: "Digestion", option_d: "Excretion", correct_option: "B" },
-      { question_text: "The functional unit of the kidney is the:", option_a: "Neuron", option_b: "Nephron", option_c: "Alveolus", option_d: "Glomerulus", correct_option: "B" },
-      { question_text: "Which blood vessel carries oxygenated blood from the lungs to the heart?", option_a: "Pulmonary artery", option_b: "Aorta", option_c: "Pulmonary vein", option_d: "Vena cava", correct_option: "C" },
-      { question_text: "The largest organ in the human body is the:", option_a: "Liver", option_b: "Brain", option_c: "Skin", option_d: "Heart", correct_option: "C" },
-      { question_text: "Which chamber of the heart pumps oxygenated blood to the body?", option_a: "Right atrium", option_b: "Right ventricle", option_c: "Left atrium", option_d: "Left ventricle", correct_option: "D" },
-      { question_text: "Which blood cells help to fight infections?", option_a: "Red blood cells", option_b: "Platelets", option_c: "White blood cells", option_d: "Plasma", correct_option: "C" },
-      { question_text: "The exchange of gases in the lungs takes place in the:", option_a: "Bronchi", option_b: "Trachea", option_c: "Alveoli", option_d: "Larynx", correct_option: "C" },
-      { question_text: "Which process removes metabolic waste from the body?", option_a: "Digestion", option_b: "Excretion", option_c: "Respiration", option_d: "Nutrition", correct_option: "B" },
-      { question_text: "The loss of water vapour from plant leaves is known as:", option_a: "Respiration", option_b: "Germination", option_c: "Transpiration", option_d: "Photosynthesis", correct_option: "C" },
-      { question_text: "Which tissue transports water from the roots to the leaves?", option_a: "Phloem", option_b: "Cambium", option_c: "Xylem", option_d: "Epidermis", correct_option: "C" },
-      { question_text: "Food manufactured in leaves is transported through the:", option_a: "Xylem", option_b: "Phloem", option_c: "Cortex", option_d: "Root hairs", correct_option: "B" },
-      { question_text: "Which of the following is NOT a characteristic of living things?", option_a: "Respiration", option_b: "Growth", option_c: "Photosynthesis", option_d: "Movement", correct_option: "C" },
-      { question_text: "The scientific study of heredity is called:", option_a: "Ecology", option_b: "Physiology", option_c: "Genetics", option_d: "Taxonomy", correct_option: "C" },
-      { question_text: "A dominant gene is represented by:", option_a: "A capital letter", option_b: "A small letter", option_c: "A number", option_d: "A symbol", correct_option: "A" },
-      { question_text: "The sex chromosomes in a human female are:", option_a: "XY", option_b: "XX", option_c: "YY", option_d: "XO", correct_option: "B" },
-      { question_text: "Variation among organisms is mainly caused by:", option_a: "Respiration", option_b: "Reproduction", option_c: "Genetic inheritance and environment", option_d: "Excretion", correct_option: "C" },
-      { question_text: "Which kingdom does Amoeba belong to?", option_a: "Animalia", option_b: "Plantae", option_c: "Protista", option_d: "Fungi", correct_option: "C" },
-      { question_text: "The scientific name of humans is:", option_a: "Homo erectus", option_b: "Homo sapiens", option_c: "Pan troglodytes", option_d: "Australopithecus", correct_option: "B" },
-      { question_text: "Which level of classification comes immediately after kingdom?", option_a: "Family", option_b: "Order", option_c: "Phylum", option_d: "Class", correct_option: "C" },
-      { question_text: "The relationship in which both organisms benefit is called:", option_a: "Parasitism", option_b: "Commensalism", option_c: "Mutualism", option_d: "Predation", correct_option: "C" },
-      { question_text: "Green plants are referred to as:", option_a: "Consumers", option_b: "Decomposers", option_c: "Producers", option_d: "Scavengers", correct_option: "C" },
-      { question_text: "Which of the following diseases is caused by a virus?", option_a: "Tuberculosis", option_b: "Malaria", option_c: "Measles", option_d: "Typhoid", correct_option: "C" },
-      { question_text: "The vector that transmits malaria is the:", option_a: "Housefly", option_b: "Tsetse fly", option_c: "Female Anopheles mosquito", option_d: "Cockroach", correct_option: "C" },
-      { question_text: "Which vitamin is produced in the skin in the presence of sunlight?", option_a: "Vitamin A", option_b: "Vitamin B", option_c: "Vitamin C", option_d: "Vitamin D", correct_option: "D" },
-      { question_text: "The deficiency disease caused by lack of vitamin C is:", option_a: "Rickets", option_b: "Scurvy", option_c: "Beriberi", option_d: "Night blindness", correct_option: "B" },
-      { question_text: "Which nutrient is mainly responsible for body building and tissue repair?", option_a: "Carbohydrates", option_b: "Fats", option_c: "Proteins", option_d: "Vitamins", correct_option: "C" }
-    ]
-  }
+    
+    Biology: [
+      {
+        question_text: "The maintenance of a constant internal environment in an organism is known as:",
+        option_a: "Respiration",
+        option_b: "Homeostasis",
+        option_c: "Excretion",
+        option_d: "Reproduction",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which part of the kidney is primarily responsible for filtering blood?",
+        option_a: "Ureter",
+        option_b: "Nephron",
+        option_c: "Urinary bladder",
+        option_d: "Urethra",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The functional unit of the kidney is the:",
+        option_a: "Neuron",
+        option_b: "Alveolus",
+        option_c: "Nephron",
+        option_d: "Villus",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Which waste product is mainly removed from the blood by the kidneys?",
+        option_a: "Oxygen",
+        option_b: "Urea",
+        option_c: "Glucose",
+        option_d: "Starch",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which organ stores glycogen and helps regulate blood glucose levels?",
+        option_a: "Liver",
+        option_b: "Lung",
+        option_c: "Heart",
+        option_d: "Pancreas only",
+        correct_option: "A",
+        marks: 2
+      },
+      {
+        question_text: "Which pigment in the liver is formed from the breakdown of haemoglobin?",
+        option_a: "Chlorophyll",
+        option_b: "Melanin",
+        option_c: "Bilirubin",
+        option_d: "Haemoglobin",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "The outermost layer of the human skin is called the:",
+        option_a: "Dermis",
+        option_b: "Epidermis",
+        option_c: "Hypodermis",
+        option_d: "Subcutaneous muscle",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which structure in the skin helps to regulate body temperature by producing sweat?",
+        option_a: "Sebaceous gland",
+        option_b: "Sweat gland",
+        option_c: "Hair follicle",
+        option_d: "Nerve ending",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Hormones are chemical substances produced by:",
+        option_a: "Exocrine glands",
+        option_b: "Endocrine glands",
+        option_c: "Bones",
+        option_d: "Red blood cells",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which hormone lowers the level of glucose in the blood?",
+        option_a: "Adrenaline",
+        option_b: "Thyroxine",
+        option_c: "Insulin",
+        option_d: "Growth hormone",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Which part of the brain controls balance and muscular coordination?",
+        option_a: "Cerebrum",
+        option_b: "Cerebellum",
+        option_c: "Medulla oblongata",
+        option_d: "Hypothalamus",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The medulla oblongata controls activities such as:",
+        option_a: "Thinking and memory",
+        option_b: "Breathing and heartbeat",
+        option_c: "Reading and writing",
+        option_d: "Voluntary movement of the fingers only",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The basic structural and functional unit of the nervous system is the:",
+        option_a: "Nephron",
+        option_b: "Neuron",
+        option_c: "Hormone",
+        option_d: "Alveolus",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which part of a neuron receives impulses and carries them towards the cell body?",
+        option_a: "Axon",
+        option_b: "Dendrites",
+        option_c: "Myelin sheath",
+        option_d: "Synaptic knob",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "A rapid, automatic response to a stimulus is known as:",
+        option_a: "Voluntary action",
+        option_b: "Reflex action",
+        option_c: "Conditioning",
+        option_d: "Learning",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which part of the eye controls the amount of light entering it?",
+        option_a: "Retina",
+        option_b: "Iris",
+        option_c: "Optic nerve",
+        option_d: "Cornea",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The image formed on the retina of the human eye is:",
+        option_a: "Upright and virtual",
+        option_b: "Inverted and real",
+        option_c: "Upright and real",
+        option_d: "Inverted and virtual",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which part of the ear is responsible for maintaining body balance?",
+        option_a: "Cochlea",
+        option_b: "Eardrum",
+        option_c: "Semicircular canals",
+        option_d: "Auditory canal",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "The larval stage of a toad is commonly called a:",
+        option_a: "Nymph",
+        option_b: "Tadpole",
+        option_c: "Pupa",
+        option_d: "Maggot",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The process by which a seed begins to grow into a seedling is called:",
+        option_a: "Pollination",
+        option_b: "Fertilisation",
+        option_c: "Germination",
+        option_d: "Transpiration",
+        correct_option: "C",
+        marks: 2
+      }
+    ],
+  },
 };

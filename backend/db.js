@@ -18,6 +18,7 @@ const client = createClient({
 
 async function dbRun(sql, args = []) {
   const result = await client.execute({ sql, args });
+
   return {
     lastInsertRowid: Number(result.lastInsertRowid),
     changes: result.rowsAffected
@@ -36,12 +37,33 @@ async function dbAll(sql, args = []) {
 
 async function tableColumns(table) {
   const result = await client.execute(`PRAGMA table_info(${table})`);
-  return result.rows.map((r) => r.name);
+  return result.rows.map((row) => row.name);
+}
+
+// Normalize questions before comparing their content.
+function normalizeQuestionRows(rows) {
+  return rows.map((row) => ({
+    question_text: row.question_text,
+    option_a: row.option_a,
+    option_b: row.option_b,
+    option_c: row.option_c,
+    option_d: row.option_d,
+    correct_option: row.correct_option,
+    marks: row.marks ?? 1
+  }));
+}
+
+// Generate a hash based on actual question content.
+function hashQuestionRows(rows) {
+  return crypto
+    .createHash("sha256")
+    .update(JSON.stringify(normalizeQuestionRows(rows)))
+    .digest("hex");
 }
 
 async function computeSubjectHash(className, subject) {
   const rows = await dbAll(
-    `SELECT id, question_text, option_a, option_b, option_c, option_d,
+    `SELECT question_text, option_a, option_b, option_c, option_d,
             correct_option, marks
      FROM questions
      WHERE class_name = ? AND subject = ?
@@ -49,10 +71,7 @@ async function computeSubjectHash(className, subject) {
     [className, subject]
   );
 
-  return crypto
-    .createHash("sha256")
-    .update(JSON.stringify(rows))
-    .digest("hex");
+  return hashQuestionRows(rows);
 }
 
 async function insertQuestionRows(executor, className, subject, rows) {
@@ -76,6 +95,64 @@ async function insertQuestionRows(executor, className, subject, rows) {
         row.marks ?? 1
       ]
     });
+  }
+}
+
+async function refreshQuestionBank(className, subject, rows) {
+  const existing = await dbGet(
+    `SELECT COUNT(*) AS c
+     FROM questions
+     WHERE class_name = ? AND subject = ?`,
+    [className, subject]
+  );
+
+  const existingCount = Number(existing.c);
+
+  if (existingCount === 0) {
+    if (rows.length > 0) {
+      await insertQuestionRows(client, className, subject, rows);
+    }
+
+    console.log(
+      `Seeded ${rows.length} questions for ${className} / ${subject}`
+    );
+
+    return;
+  }
+
+  const existingHash = await computeSubjectHash(className, subject);
+  const seedHash = hashQuestionRows(rows);
+
+  if (existingHash === seedHash) {
+    console.log(`No changes detected for ${className} / ${subject}`);
+    return;
+  }
+
+  const transaction = await client.transaction("write");
+
+  try {
+    await transaction.execute({
+      sql: `DELETE FROM questions
+            WHERE class_name = ? AND subject = ?`,
+      args: [className, subject]
+    });
+
+    await insertQuestionRows(
+      transaction,
+      className,
+      subject,
+      rows
+    );
+
+    await transaction.commit();
+
+    console.log(
+      `Updated ${className} / ${subject}: ` +
+        `${existingCount} old questions replaced with ${rows.length} new questions`
+    );
+  } catch (error) {
+    await transaction.rollback();
+    throw error;
   }
 }
 
@@ -190,61 +267,14 @@ async function initDb() {
     );
   }
 
-  // Seed questions for each class and subject.
-  for (const className of CLASSES) {
+  // Refresh all question banks for SSS1, SSS2 and SSS3.
+  const classesToRefresh = ["SSS1", "SSS2", "SSS3"];
+
+  for (const className of classesToRefresh) {
     const subjectsForClass = seedBank[className] || {};
 
     for (const [subject, rows] of Object.entries(subjectsForClass)) {
-      const existing = await dbGet(
-        `SELECT COUNT(*) AS c
-         FROM questions
-         WHERE class_name = ? AND subject = ?`,
-        [className, subject]
-      );
-
-      const existingCount = Number(existing.c);
-
-      // Only replace these two SSS3 banks when their question count differs
-      // from the updated seed data.
-      const isUpdatedSSS3Bank =
-        className === "SSS3" &&
-        ["math", "physics"].includes(subject) &&
-        existingCount !== rows.length;
-
-      if (existingCount === 0) {
-        await insertQuestionRows(client, className, subject, rows);
-
-        console.log(
-          `Seeded ${rows.length} questions for ${className} / ${subject}`
-        );
-      } else if (isUpdatedSSS3Bank) {
-        const transaction = await client.transaction("write");
-
-        try {
-          await transaction.execute({
-            sql: `DELETE FROM questions
-                  WHERE class_name = ? AND subject = ?`,
-            args: [className, subject]
-          });
-
-          await insertQuestionRows(
-            transaction,
-            className,
-            subject,
-            rows
-          );
-
-          await transaction.commit();
-
-          console.log(
-            `Updated ${className} / ${subject}: ` +
-            `${existingCount} old questions replaced with ${rows.length} new questions`
-          );
-        } catch (error) {
-          await transaction.rollback();
-          throw error;
-        }
-      }
+      await refreshQuestionBank(className, subject, rows);
     }
   }
 
