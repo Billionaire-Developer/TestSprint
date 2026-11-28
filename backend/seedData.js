@@ -172,20 +172,279 @@ module.exports = {
       { question_text: "The equation of a curve is y = x² − 4x + 3. Find the gradient of the curve at x = 3.", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B", marks: 4 }
     ],
     chemistry: [
-      { question_text: "What is the valency of Oxygen?", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B" },
-      { question_text: "Which process converts a gas directly into a solid?", option_a: "Sublimation", option_b: "Deposition", option_c: "Condensation", option_d: "Evaporation", correct_option: "B" },
-      { question_text: "What is the empirical formula of glucose (C6H12O6)?", option_a: "CH2O", option_b: "C6H12O6", option_c: "C3H6O3", option_d: "CHO", correct_option: "A" },
-      { question_text: "Which of these is an alkane?", option_a: "Ethene", option_b: "Ethanol", option_c: "Methane", option_d: "Ethyne", correct_option: "C" },
-      { question_text: "What type of reaction occurs when an acid reacts with a base?", option_a: "Oxidation", option_b: "Neutralization", option_c: "Combustion", option_d: "Decomposition", correct_option: "B" }
+      {
+        question_text: "Who is credited with developing the periodic table based on the arrangement of elements according to their properties and atomic masses?",
+        option_a: "John Dalton",
+        option_b: "Dmitri Mendeleev",
+        option_c: "J.J. Thomson",
+        option_d: "Ernest Rutherford",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The modern periodic law states that the properties of elements are periodic functions of their:",
+        option_a: "Atomic masses",
+        option_b: "Neutron numbers",
+        option_c: "Atomic numbers",
+        option_d: "Mass numbers",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Across a period from left to right in the periodic table, atomic radius generally:",
+        option_a: "Increases",
+        option_b: "Decreases",
+        option_c: "Remains constant",
+        option_d: "First increases and then remains constant",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which of the following elements belongs to Group 17 of the periodic table?",
+        option_a: "Sodium",
+        option_b: "Calcium",
+        option_c: "Chlorine",
+        option_d: "Neon",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Oxidation can be defined as the:",
+        option_a: "Gain of electrons",
+        option_b: "Loss of electrons",
+        option_c: "Gain of neutrons",
+        option_d: "Loss of protons",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "In the reaction Zn + CuSO₄ → ZnSO₄ + Cu, the substance that is reduced is:",
+        option_a: "Zinc",
+        option_b: "Zinc sulphate",
+        option_c: "Copper(II) ions",
+        option_d: "Sulphate ions",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "An oxidizing agent is a substance that:",
+        option_a: "Loses electrons and is oxidized",
+        option_b: "Gains electrons and is reduced",
+        option_c: "Donates protons only",
+        option_d: "Does not participate in redox reactions",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "According to ionic theory, an electrolyte conducts electricity because it contains:",
+        option_a: "Free electrons only",
+        option_b: "Neutral molecules only",
+        option_c: "Mobile ions",
+        option_d: "Protons only",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "During the electrolysis of molten sodium chloride, the product formed at the cathode is:",
+        option_a: "Chlorine gas",
+        option_b: "Oxygen gas",
+        option_c: "Sodium metal",
+        option_d: "Hydrogen gas",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "A simple electrochemical cell converts:",
+        option_a: "Electrical energy into heat energy only",
+        option_b: "Chemical energy into electrical energy",
+        option_c: "Light energy into chemical energy",
+        option_d: "Mechanical energy into nuclear energy",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Balance the following redox equation in acidic medium: MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺. What is the coefficient of Fe²⁺ in the balanced equation?",
+        option_a: "2",
+        option_b: "3",
+        option_c: "5",
+        option_d: "8",
+        correct_option: "C",
+        marks: 4
+      },
+      {
+        question_text: "The standard electrode potentials of two half-cells are E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V. Calculate the standard cell potential for a zinc-copper cell.",
+        option_a: "−1.10 V",
+        option_b: "+0.42 V",
+        option_c: "+1.10 V",
+        option_d: "−0.42 V",
+        correct_option: "C",
+        marks: 4
+      },
+      {
+        question_text: "During the electrolysis of aqueous copper(II) sulphate using inert electrodes, which substances are produced at the cathode and anode respectively?",
+        option_a: "Hydrogen and chlorine",
+        option_b: "Copper and oxygen",
+        option_c: "Copper and hydrogen",
+        option_d: "Oxygen and copper",
+        correct_option: "B",
+        marks: 4
+      },
+      {
+        question_text: "According to Faraday's first law of electrolysis, the mass of a substance deposited during electrolysis is directly proportional to the:",
+        option_a: "Resistance of the electrolyte",
+        option_b: "Time only",
+        option_c: "Quantity of electricity passed",
+        option_d: "Temperature of the electrolyte",
+        correct_option: "C",
+        marks: 4
+      },
+      {
+        question_text: "A current of 2 A is passed through an electrolyte for 30 minutes. Calculate the quantity of electricity transferred.",
+        option_a: "60 C",
+        option_b: "600 C",
+        option_c: "1,800 C",
+        option_d: "3,600 C",
+        correct_option: "D",
+        marks: 4
+      }
     ],
     biology: [
-      { question_text: "What is the function of the xylem in plants?", option_a: "Transport food", option_b: "Transport water", option_c: "Photosynthesis", option_d: "Reproduction", correct_option: "B" },
-      { question_text: "Which hormone regulates blood sugar level?", option_a: "Adrenaline", option_b: "Insulin", option_c: "Thyroxine", option_d: "Testosterone", correct_option: "B" },
-      { question_text: "What is the term for organisms that can make their own food?", option_a: "Heterotrophs", option_b: "Autotrophs", option_c: "Decomposers", option_d: "Consumers", correct_option: "B" },
-      { question_text: "Which part of the brain controls balance and coordination?", option_a: "Cerebrum", option_b: "Cerebellum", option_c: "Medulla oblongata", option_d: "Hypothalamus", correct_option: "B" },
-      { question_text: "What is the term for the variety of living organisms in an area?", option_a: "Ecosystem", option_b: "Biodiversity", option_c: "Population", option_d: "Habitat", correct_option: "B" }
-    ]
-  },
+      {
+        question_text: "Which of the following factors is most likely to limit the distribution of freshwater organisms in a pond?",
+        option_a: "Availability of dissolved oxygen",
+        option_b: "Colour of the surrounding buildings",
+        option_c: "Number of roads around the pond",
+        option_d: "Distance from the nearest town",
+        correct_option: "A",
+        marks: 2
+      },
+      {
+        question_text: "Organisms such as plankton are important in aquatic ecosystems because they:",
+        option_a: "Prevent all forms of water pollution",
+        option_b: "Form an important part of aquatic food chains",
+        option_c: "Remove all dissolved salts from water",
+        option_d: "Prevent sunlight from entering the water",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which adaptation enables many aquatic plants to float on the surface of water?",
+        option_a: "Extensive root hairs",
+        option_b: "Thick, woody stems",
+        option_c: "Large air spaces in their tissues",
+        option_d: "Deeply penetrating roots",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Which of these environmental factors has a major influence on the distribution of organisms in terrestrial habitats?",
+        option_a: "Soil moisture",
+        option_b: "Water salinity alone",
+        option_c: "Water current",
+        option_d: "Tidal movement",
+        correct_option: "A",
+        marks: 2
+      },
+      {
+        question_text: "The presence of a thick waxy cuticle and reduced leaves in desert plants mainly helps to:",
+        option_a: "Increase water absorption from the atmosphere",
+        option_b: "Reduce water loss through transpiration",
+        option_c: "Increase the rate of mineral absorption",
+        option_d: "Attract more pollinating insects",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "Which of the following methods is most suitable for preserving fish for a relatively long period without refrigeration?",
+        option_a: "Soaking in ordinary water",
+        option_b: "Leaving it exposed to humid air",
+        option_c: "Smoking and drying",
+        option_d: "Keeping it in an open container",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Which combination of factors is essential for successful crop production?",
+        option_a: "Light, water, suitable temperature and mineral nutrients",
+        option_b: "Darkness, salt water and low oxygen",
+        option_c: "Carbon monoxide, smoke and excessive heat",
+        option_d: "Wind, plastic materials and petroleum",
+        correct_option: "A",
+        marks: 2
+      },
+      {
+        question_text: "During the carbon cycle, green plants remove carbon dioxide from the atmosphere through:",
+        option_a: "Respiration",
+        option_b: "Transpiration",
+        option_c: "Photosynthesis",
+        option_d: "Excretion",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "Which group of organisms plays a major role in returning nitrogen compounds to the soil through decomposition?",
+        option_a: "Green plants",
+        option_b: "Fungi and bacteria",
+        option_c: "Herbivorous animals",
+        option_d: "Insect pollinators",
+        correct_option: "B",
+        marks: 2
+      },
+      {
+        question_text: "The main ecological importance of decomposers is that they:",
+        option_a: "Convert all organic matter into oxygen",
+        option_b: "Prevent plants from absorbing minerals",
+        option_c: "Break down dead organisms and release nutrients",
+        option_d: "Remove sunlight from the ecosystem",
+        correct_option: "C",
+        marks: 2
+      },
+      {
+        question_text: "A lake receives excessive quantities of fertiliser washed from nearby farms. After some time, the water develops dense algal growth, followed by the death of many fish. Which process best explains this occurrence?",
+        option_a: "Biological magnification",
+        option_b: "Eutrophication",
+        option_c: "Desertification",
+        option_d: "Afforestation",
+        correct_option: "B",
+        marks: 4
+      },
+      {
+        question_text: "Industrial waste containing mercury is discharged into a river. Small aquatic organisms absorb the mercury, which then becomes increasingly concentrated in larger fish. This phenomenon is known as:",
+        option_a: "Nitrogen fixation",
+        option_b: "Biological magnification",
+        option_c: "Food preservation",
+        option_d: "Ecological succession",
+        correct_option: "B",
+        marks: 4
+      },
+      {
+        question_text: "A community establishes a protected forest, prohibits illegal hunting and replants trees in degraded areas. The major purpose of these activities is to:",
+        option_a: "Increase the rate of soil erosion",
+        option_b: "Reduce the number of natural habitats",
+        option_c: "Conserve biodiversity and maintain ecological balance",
+        option_d: "Encourage the extinction of endangered species",
+        correct_option: "C",
+        marks: 4
+      },
+      {
+        question_text: "A particular species of fish survives only within a certain range of water temperature. Outside this range, its growth and reproduction decline. This illustrates the concept of:",
+        option_a: "Ecological tolerance",
+        option_b: "Food preservation",
+        option_c: "Nutrient decomposition",
+        option_d: "Artificial selection",
+        correct_option: "A",
+        marks: 4
+      },
+      {
+        question_text: "A desert animal is active mainly at night, spends the day in a burrow and produces highly concentrated urine. These features are examples of adaptations that help it to:",
+        option_a: "Increase its exposure to sunlight",
+        option_b: "Conserve water and avoid excessive heat",
+        option_c: "Increase its rate of water loss",
+        option_d: "Maintain a permanently low body temperature",
+        correct_option: "B",
+        marks: 4
+      }
+    ],
   SSS3: {
     
     physics: [
