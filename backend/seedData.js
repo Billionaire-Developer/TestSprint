@@ -444,9 +444,10 @@ module.exports = {
         correct_option: "B",
         marks: 4
       }
-    ],
+        ],
+  },
   SSS3: {
-    
+
     physics: [
       {
         question_text: "Which electromagnetic wave has the longest wavelength?",
