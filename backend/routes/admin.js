@@ -1,3 +1,4 @@
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const { dbGet, dbAll, dbRun } = require("../db");
@@ -7,6 +8,8 @@ const { CLASSES } = require("../constants");
 
 const router = express.Router();
 
+// ---------- Student management ----------
+
 router.get("/students", requireAuth, requireAdmin, async (req, res) => {
   try {
     const users = await dbAll(
@@ -15,12 +18,15 @@ router.get("/students", requireAuth, requireAdmin, async (req, res) => {
     );
 
     const students = [];
+
     for (const u of users) {
       const attempts = await dbAll(
         `SELECT subject, score, total_questions, taken_at
-         FROM results WHERE user_id = ? ORDER BY taken_at DESC`,
+         FROM results WHERE user_id = ?
+         ORDER BY taken_at DESC`,
         [u.id]
       );
+
       students.push({ ...u, attempts });
     }
 
@@ -37,16 +43,23 @@ router.post("/students/:id/reset-password", requireAuth, requireAdmin, async (re
     const { newPassword } = req.body;
 
     if (!newPassword || newPassword.length < 4) {
-      return res.status(400).json({ error: "New password must be at least 4 characters" });
+      return res.status(400).json({
+        error: "New password must be at least 4 characters"
+      });
     }
 
     const user = await dbGet("SELECT id FROM users WHERE id = ?", [id]);
+
     if (!user) {
       return res.status(404).json({ error: "Student not found" });
     }
 
     const password_hash = bcrypt.hashSync(newPassword, 10);
-    await dbRun("UPDATE users SET password_hash = ? WHERE id = ?", [password_hash, id]);
+
+    await dbRun(
+      "UPDATE users SET password_hash = ? WHERE id = ?",
+      [password_hash, id]
+    );
 
     res.json({ success: true });
   } catch (err) {
@@ -65,11 +78,16 @@ router.post("/students/:id/set-class", requireAuth, requireAdmin, async (req, re
     }
 
     const user = await dbGet("SELECT id FROM users WHERE id = ?", [id]);
+
     if (!user) {
       return res.status(404).json({ error: "Student not found" });
     }
 
-    await dbRun("UPDATE users SET class_name = ? WHERE id = ?", [className, id]);
+    await dbRun(
+      "UPDATE users SET class_name = ? WHERE id = ?",
+      [className, id]
+    );
+
     res.json({ class_name: className });
   } catch (err) {
     console.error(err);
@@ -77,13 +95,12 @@ router.post("/students/:id/set-class", requireAuth, requireAdmin, async (req, re
   }
 });
 
-// POST /api/admin/reset-questions
-// One-time utility: wipes the questions table so the next server restart
-// re-seeds it fresh from seedData.js. Use this after fixing/changing
-// seedData.js content that already got (incorrectly) seeded once.
+// ---------- Question management ----------
+
 router.post("/reset-questions", requireAuth, requireAdmin, async (req, res) => {
   try {
     await dbRun("DELETE FROM questions");
+
     res.json({
       success: true,
       message: "Questions table cleared. Restart/redeploy the backend to reseed."
@@ -94,13 +111,73 @@ router.post("/reset-questions", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// ---------- Test results management ----------
+
+// DELETE /api/admin/results
+// Clear results by class, subject, or all results.
+
+router.delete("/results", requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { className, subject, confirmAll } = req.body || {};
+
+    if (className && !CLASSES.includes(className)) {
+      return res.status(400).json({ error: "Invalid class name" });
+    }
+
+    if (subject && typeof subject !== "string") {
+      return res.status(400).json({ error: "Invalid subject" });
+    }
+
+    if (!className && !subject && confirmAll !== true) {
+      return res.status(400).json({
+        error: "Confirm before clearing all test results."
+      });
+    }
+
+    let sql = "DELETE FROM results";
+    const conditions = [];
+    const args = [];
+
+    if (className) {
+      conditions.push("class_name = ?");
+      args.push(className);
+    }
+
+    if (subject) {
+      conditions.push("subject = ?");
+      args.push(subject.toLowerCase());
+    }
+
+    if (conditions.length > 0) {
+      sql += " WHERE " + conditions.join(" AND ");
+    }
+
+    const result = await dbRun(sql, args);
+
+    res.json({
+      success: true,
+      deleted: result.changes,
+      message: `${result.changes} test result record(s) cleared successfully.`
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      error: "Failed to clear test results"
+    });
+  }
+});
+
 // ---------- Notes management ----------
 
 router.get("/notes", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { class: classFilter, subject: subjectFilter } = req.query;
 
-    let sql = "SELECT id, subject, class_name, title, content, created_at, updated_at FROM notes";
+    let sql = `
+      SELECT id, subject, class_name, title, content, created_at, updated_at
+      FROM notes
+    `;
+
     const conditions = [];
     const args = [];
 
@@ -108,16 +185,20 @@ router.get("/notes", requireAuth, requireAdmin, async (req, res) => {
       conditions.push("class_name = ?");
       args.push(classFilter);
     }
+
     if (subjectFilter) {
       conditions.push("subject = ?");
       args.push(subjectFilter);
     }
+
     if (conditions.length > 0) {
       sql += " WHERE " + conditions.join(" AND ");
     }
+
     sql += " ORDER BY created_at DESC";
 
     const notes = await dbAll(sql, args);
+
     res.json({ notes });
   } catch (err) {
     console.error(err);
@@ -130,8 +211,11 @@ router.post("/notes", requireAuth, requireAdmin, async (req, res) => {
     const { subject, className, title, content } = req.body;
 
     if (!subject || !title || !content) {
-      return res.status(400).json({ error: "subject, title, and content are required" });
+      return res.status(400).json({
+        error: "subject, title, and content are required"
+      });
     }
+
     if (!CLASSES.includes(className)) {
       return res.status(400).json({ error: "Invalid class name" });
     }
@@ -155,19 +239,28 @@ router.put("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
     const { subject, className, title, content } = req.body;
 
     if (!subject || !title || !content) {
-      return res.status(400).json({ error: "subject, title, and content are required" });
+      return res.status(400).json({
+        error: "subject, title, and content are required"
+      });
     }
+
     if (!CLASSES.includes(className)) {
       return res.status(400).json({ error: "Invalid class name" });
     }
 
-    const existing = await dbGet("SELECT id FROM notes WHERE id = ?", [id]);
+    const existing = await dbGet(
+      "SELECT id FROM notes WHERE id = ?",
+      [id]
+    );
+
     if (!existing) {
       return res.status(404).json({ error: "Note not found" });
     }
 
     await dbRun(
-      `UPDATE notes SET subject = ?, class_name = ?, title = ?, content = ?, updated_at = CURRENT_TIMESTAMP
+      `UPDATE notes
+       SET subject = ?, class_name = ?, title = ?, content = ?,
+           updated_at = CURRENT_TIMESTAMP
        WHERE id = ?`,
       [subject.toLowerCase(), className, title, content, id]
     );
@@ -183,12 +276,17 @@ router.delete("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 
-    const existing = await dbGet("SELECT id FROM notes WHERE id = ?", [id]);
+    const existing = await dbGet(
+      "SELECT id FROM notes WHERE id = ?",
+      [id]
+    );
+
     if (!existing) {
       return res.status(404).json({ error: "Note not found" });
     }
 
     await dbRun("DELETE FROM notes WHERE id = ?", [id]);
+
     res.json({ success: true });
   } catch (err) {
     console.error(err);
@@ -197,17 +295,17 @@ router.delete("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
 });
 
 // ---------- Video management ----------
-// Videos are stored as LINKS (YouTube/Google Drive/etc), never as uploaded
-// files — this server has nowhere to store large video files. The person
-// uploads the video to YouTube (Unlisted) or Drive themselves, then pastes
-// the link here.
 
 router.get("/videos", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { class: classFilter, subject: subjectFilter } = req.query;
 
-    let sql =
-      "SELECT id, subject, class_name, title, video_url, description, created_at, updated_at FROM videos";
+    let sql = `
+      SELECT id, subject, class_name, title, video_url,
+             description, created_at, updated_at
+      FROM videos
+    `;
+
     const conditions = [];
     const args = [];
 
@@ -215,16 +313,20 @@ router.get("/videos", requireAuth, requireAdmin, async (req, res) => {
       conditions.push("class_name = ?");
       args.push(classFilter);
     }
+
     if (subjectFilter) {
       conditions.push("subject = ?");
       args.push(subjectFilter);
     }
+
     if (conditions.length > 0) {
       sql += " WHERE " + conditions.join(" AND ");
     }
+
     sql += " ORDER BY created_at DESC";
 
     const videos = await dbAll(sql, args);
+
     res.json({ videos });
   } catch (err) {
     console.error(err);
@@ -237,15 +339,20 @@ router.post("/videos", requireAuth, requireAdmin, async (req, res) => {
     const { subject, className, title, videoUrl, description } = req.body;
 
     if (!subject || !title || !videoUrl) {
-      return res.status(400).json({ error: "subject, title, and videoUrl are required" });
+      return res.status(400).json({
+        error: "subject, title, and videoUrl are required"
+      });
     }
+
     if (!CLASSES.includes(className)) {
       return res.status(400).json({ error: "Invalid class name" });
     }
 
     const info = await dbRun(
-      `INSERT INTO videos (subject, class_name, title, video_url, description, updated_at)
-       VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)`,
+      `INSERT INTO videos (
+        subject, class_name, title, video_url, description, updated_at
+      )
+      VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)`,
       [subject.toLowerCase(), className, title, videoUrl, description || null]
     );
 
@@ -262,21 +369,37 @@ router.put("/videos/:id", requireAuth, requireAdmin, async (req, res) => {
     const { subject, className, title, videoUrl, description } = req.body;
 
     if (!subject || !title || !videoUrl) {
-      return res.status(400).json({ error: "subject, title, and videoUrl are required" });
+      return res.status(400).json({
+        error: "subject, title, and videoUrl are required"
+      });
     }
+
     if (!CLASSES.includes(className)) {
       return res.status(400).json({ error: "Invalid class name" });
     }
 
-    const existing = await dbGet("SELECT id FROM videos WHERE id = ?", [id]);
+    const existing = await dbGet(
+      "SELECT id FROM videos WHERE id = ?",
+      [id]
+    );
+
     if (!existing) {
       return res.status(404).json({ error: "Video not found" });
     }
 
     await dbRun(
-      `UPDATE videos SET subject = ?, class_name = ?, title = ?, video_url = ?, description = ?, updated_at = CURRENT_TIMESTAMP
+      `UPDATE videos
+       SET subject = ?, class_name = ?, title = ?, video_url = ?,
+           description = ?, updated_at = CURRENT_TIMESTAMP
        WHERE id = ?`,
-      [subject.toLowerCase(), className, title, videoUrl, description || null, id]
+      [
+        subject.toLowerCase(),
+        className,
+        title,
+        videoUrl,
+        description || null,
+        id
+      ]
     );
 
     res.json({ success: true });
@@ -290,12 +413,17 @@ router.delete("/videos/:id", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 
-    const existing = await dbGet("SELECT id FROM videos WHERE id = ?", [id]);
+    const existing = await dbGet(
+      "SELECT id FROM videos WHERE id = ?",
+      [id]
+    );
+
     if (!existing) {
       return res.status(404).json({ error: "Video not found" });
     }
 
     await dbRun("DELETE FROM videos WHERE id = ?", [id]);
+
     res.json({ success: true });
   } catch (err) {
     console.error(err);
