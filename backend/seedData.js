@@ -105,11 +105,21 @@ module.exports = {
       { question_text: "What is the speed of light in a vacuum (approx.)?", option_a: "3 x 10^5 m/s", option_b: "3 x 10^6 m/s", option_c: "3 x 10^8 m/s", option_d: "3 x 10^10 m/s", correct_option: "C" }
     ],
     math: [
-      { question_text: "What is the value of π (pi) rounded to two decimal places?", option_a: "3.14", option_b: "3.41", option_c: "3.12", option_d: "3.16", correct_option: "A" },
-      { question_text: "Solve: 7 + 6 x 2 = ?", option_a: "26", option_b: "19", option_c: "13", option_d: "20", correct_option: "B" },
-      { question_text: "What is the square root of 144?", option_a: "10", option_b: "11", option_c: "12", option_d: "14", correct_option: "C" },
-      { question_text: "What is the sum of angles in a triangle?", option_a: "90°", option_b: "180°", option_c: "270°", option_d: "360°", correct_option: "B" },
-      { question_text: "What is 15% of 200?", option_a: "20", option_b: "25", option_c: "30", option_d: "35", correct_option: "C" }
+      { question_text: "Evaluate: (-18) + 24 ÷ (-6) × 3.", option_a: "-30", option_b: "-6", option_c: "-12", option_d: "-12", correct_option: "A", marks: 2 },
+      { question_text: "Convert 231 in base four to base ten.", option_a: "41", option_b: "45", option_c: "39", option_d: "37", correct_option: "A", marks: 2 },
+      { question_text: "Convert 0.625 in base ten to base two.", option_a: "0.101", option_b: "0.110", option_c: "0.011", option_d: "0.111", correct_option: "A", marks: 2 },
+      { question_text: "Convert 11011 in base two to base eight.", option_a: "31", option_b: "32", option_c: "33", option_d: "35", correct_option: "C", marks: 2 },
+      { question_text: "Evaluate 132₄ + 23₄, expressing your answer in base four.", option_a: "211₄", option_b: "201₄", option_c: "221₄", option_d: "203₄", correct_option: "A", marks: 2 },
+      { question_text: "Find the remainder when 157 is divided by 12.", option_a: "11", option_b: "12", option_c: "13", option_d: "10", correct_option: "A", marks: 2 },
+      { question_text: "Evaluate 7 + 9 modulo 8.", option_a: "0", option_b: "1", option_c: "2", option_d: "3", correct_option: "A", marks: 2 },
+      { question_text: "Express 0.0000846 in standard form.", option_a: "8.46 × 10⁻⁵", option_b: "8.46 × 10⁻⁴", option_c: "84.6 × 10⁻⁵", option_d: "0.846 × 10⁻⁴", correct_option: "A", marks: 2 },
+      { question_text: "Simplify (3⁵ × 3⁻²) ÷ 3.", option_a: "3", option_b: "9", option_c: "27", option_d: "81", correct_option: "B", marks: 2 },
+      { question_text: "Evaluate 16 raised to the power 3/4.", option_a: "4", option_b: "6", option_c: "8", option_d: "12", correct_option: "C", marks: 2 },
+      { question_text: "A computer adds the binary numbers 1011₂ and 1101₂. What is the result in base two?", option_a: "11000₂", option_b: "10110₂", option_c: "11100₂", option_d: "11010₂", correct_option: "A", marks: 4 },
+      { question_text: "Using logarithms, evaluate (23.4 × 5.62) ÷ 3.18, correct to three significant figures.", option_a: "41.3", option_b: "41.4", option_c: "41.5", option_d: "42.3", correct_option: "C", marks: 4 },
+      { question_text: "Given log₁₀2 = 0.3010 and log₁₀3 = 0.4771, find log₁₀72.", option_a: "1.8572", option_b: "1.7562", option_c: "1.9543", option_d: "1.4771", correct_option: "A", marks: 4 },
+      { question_text: "The cost of hiring a machine varies directly as the number of hours and inversely as the number of machines hired. If hiring 4 machines for 6 hours costs ₦48,000, calculate the cost of hiring 6 machines for 9 hours.", option_a: "₦48,000", option_b: "₦96,000", option_c: "₦64,000", option_d: "₦72,000", correct_option: "C", marks: 4 },
+      { question_text: "The volume of a cylinder is V = πr²h. Find h when V = 616 cm³, r = 7 cm and π = 22/7.", option_a: "3 cm", option_b: "4 cm", option_c: "5 cm", option_d: "6 cm", correct_option: "B", marks: 4 }
     ],
     chemistry: [
       { question_text: "What is the chemical symbol for Sodium?", option_a: "So", option_b: "S", option_c: "Na", option_d: "Sd", correct_option: "C" },
@@ -128,18 +138,38 @@ module.exports = {
   },
   SSS2: {
     physics: [
-      { question_text: "What is the formula relating force, mass and acceleration?", option_a: "F = ma", option_b: "F = m/a", option_c: "F = a/m", option_d: "F = m + a", correct_option: "A" },
-      { question_text: "Which of these best defines work done?", option_a: "Force x distance", option_b: "Force x time", option_c: "Mass x velocity", option_d: "Energy x time", correct_option: "A" },
-      { question_text: "What is the unit of electrical resistance?", option_a: "Volt", option_b: "Ampere", option_c: "Ohm", option_d: "Watt", correct_option: "C" },
-      { question_text: "Which type of lens is used to correct short-sightedness?", option_a: "Convex lens", option_b: "Concave lens", option_c: "Cylindrical lens", option_d: "Plane mirror", correct_option: "B" },
-      { question_text: "What principle explains the working of a hydraulic press?", option_a: "Newton's Third Law", option_b: "Pascal's Principle", option_c: "Archimedes' Principle", option_d: "Bernoulli's Principle", correct_option: "B" }
+      { question_text: "A student walks 12 m east and then 5 m west. What is the total distance travelled?", option_a: "7 m", option_b: "17 m", option_c: "12 m", option_d: "5 m", correct_option: "B", marks: 2 },
+      { question_text: "Using the same journey, what is the student's displacement?", option_a: "17 m east", option_b: "7 m east", option_c: "7 m west", option_d: "12 m east", correct_option: "B", marks: 2 },
+      { question_text: "Which of the following is a scalar quantity?", option_a: "Velocity", option_b: "Acceleration", option_c: "Displacement", option_d: "Distance", correct_option: "D", marks: 2 },
+      { question_text: "A body starts from rest and accelerates uniformly at 3 m/s² for 4 seconds. Find its final velocity.", option_a: "7 m/s", option_b: "12 m/s", option_c: "15 m/s", option_d: "24 m/s", correct_option: "B", marks: 2 },
+      { question_text: "A stone is dropped from rest. Taking g = 10 m/s², how far does it fall in 3 seconds?", option_a: "15 m", option_b: "30 m", option_c: "45 m", option_d: "90 m", correct_option: "C", marks: 2 },
+      { question_text: "A projectile is launched horizontally. Which component of its velocity remains constant when air resistance is neglected?", option_a: "Vertical component", option_b: "Horizontal component", option_c: "Both components", option_d: "Neither component", correct_option: "B", marks: 2 },
+      { question_text: "According to Newton's second law, the acceleration of a body is directly proportional to its:", option_a: "Mass", option_b: "Momentum", option_c: "Resultant force", option_d: "Weight only", correct_option: "C", marks: 2 },
+      { question_text: "The momentum of a body is the product of its:", option_a: "Mass and acceleration", option_b: "Mass and velocity", option_c: "Force and time", option_d: "Weight and distance", correct_option: "B", marks: 2 },
+      { question_text: "The turning effect of a force about a pivot is called:", option_a: "Impulse", option_b: "Moment", option_c: "Momentum", option_d: "Pressure", correct_option: "B", marks: 2 },
+      { question_text: "The centre of gravity of a uniform circular disc is located at its:", option_a: "Edge", option_b: "Centre", option_c: "Upper surface", option_d: "Lowest point", correct_option: "B", marks: 2 },
+      { question_text: "A body of mass 4 kg moving at 5 m/s collides with a stationary body of mass 6 kg. If they move together after collision, calculate their common velocity.", option_a: "1 m/s", option_b: "2 m/s", option_c: "3 m/s", option_d: "4 m/s", correct_option: "B", marks: 4 },
+      { question_text: "A projectile is fired at 20 m/s at an angle of 30° to the horizontal. Calculate its horizontal range if g = 10 m/s². Use sin 60° = 0.866.", option_a: "17.32 m", option_b: "34.64 m", option_c: "40.00 m", option_d: "69.28 m", correct_option: "B", marks: 4 },
+      { question_text: "A force of 20 N stretches a spring by 0.05 m. Calculate the spring constant.", option_a: "100 N/m", option_b: "200 N/m", option_c: "400 N/m", option_d: "500 N/m", correct_option: "C", marks: 4 },
+      { question_text: "A simple pendulum makes 40 complete oscillations in 80 seconds. Calculate its period and frequency respectively.", option_a: "2 s and 0.5 Hz", option_b: "0.5 s and 2 Hz", option_c: "4 s and 0.25 Hz", option_d: "1 s and 1 Hz", correct_option: "A", marks: 4 },
+      { question_text: "A machine has a mechanical advantage of 5 and an efficiency of 80%. Calculate its velocity ratio.", option_a: "4", option_b: "5", option_c: "6.25", option_d: "8", correct_option: "C", marks: 4 }
     ],
     math: [
-      { question_text: "Solve the quadratic equation: x² - 5x + 6 = 0", option_a: "x = 2, 3", option_b: "x = 1, 6", option_c: "x = -2, -3", option_d: "x = 2, -3", correct_option: "A" },
-      { question_text: "What is the value of sin 30°?", option_a: "1/2", option_b: "1", option_c: "0", option_d: "√3/2", correct_option: "A" },
-      { question_text: "Find the gradient of the line y = 3x + 5", option_a: "3", option_b: "5", option_c: "8", option_d: "1/3", correct_option: "A" },
-      { question_text: "What is the sum of the interior angles of a hexagon?", option_a: "540°", option_b: "720°", option_c: "360°", option_d: "900°", correct_option: "B" },
-      { question_text: "Simplify: (2x²)(3x³)", option_a: "6x^5", option_b: "5x^6", option_c: "6x^6", option_d: "5x^5", correct_option: "A" }
+      { question_text: "Evaluate log₁₀1000 + log₁₀0.01.", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "A", marks: 2 },
+      { question_text: "Express 0.0005678 in standard form.", option_a: "5.678 × 10⁻⁴", option_b: "5.678 × 10⁻⁵", option_c: "56.78 × 10⁻⁴", option_d: "0.5678 × 10⁻³", correct_option: "A", marks: 2 },
+      { question_text: "A measurement is 48.6 cm correct to the nearest 0.1 cm. What is the maximum possible absolute error?", option_a: "0.1 cm", option_b: "0.05 cm", option_c: "0.5 cm", option_d: "0.01 cm", correct_option: "B", marks: 2 },
+      { question_text: "Find the fifth term of the arithmetic progression 7, 11, 15, 19, ...", option_a: "21", option_b: "23", option_c: "25", option_d: "27", correct_option: "C", marks: 2 },
+      { question_text: "Find the common ratio of the geometric progression 81, 27, 9, 3, ...", option_a: "3", option_b: "1/3", option_c: "−3", option_d: "−1/3", correct_option: "B", marks: 2 },
+      { question_text: "If the roots of x² − 7x + 10 = 0 are α and β, find α + β.", option_a: "10", option_b: "7", option_c: "−7", option_d: "−10", correct_option: "B", marks: 2 },
+      { question_text: "Solve simultaneously: x + y = 9 and x − y = 3. Find x.", option_a: "3", option_b: "4", option_c: "6", option_d: "9", correct_option: "C", marks: 2 },
+      { question_text: "Find the gradient of the straight line passing through (2, 3) and (6, 11).", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B", marks: 2 },
+      { question_text: "Find the sum of the first 5 terms of the arithmetic progression 3, 7, 11, 15, ...", option_a: "45", option_b: "50", option_c: "55", option_d: "60", correct_option: "C", marks: 2 },
+      { question_text: "Find the geometric mean between 4 and 36.", option_a: "10", option_b: "12", option_c: "16", option_d: "20", correct_option: "B", marks: 2 },
+      { question_text: "The sum of the first n terms of an arithmetic progression is Sₙ = n/2[2a + (n − 1)d]. Find the sum of the first 20 terms when the first term is 5 and the common difference is 3.", option_a: "620", option_b: "650", option_c: "670", option_d: "700", correct_option: "C", marks: 4 },
+      { question_text: "The third term of a geometric progression is 12 and the sixth term is 96. If the common ratio is positive, find the first term.", option_a: "3", option_b: "4", option_c: "6", option_d: "8", correct_option: "A", marks: 4 },
+      { question_text: "A rectangle has a length that is 3 cm greater than its width. Its area is 40 cm². Find its width.", option_a: "4 cm", option_b: "5 cm", option_c: "6 cm", option_d: "8 cm", correct_option: "A", marks: 4 },
+      { question_text: "Solve simultaneously: 2x + 3y = 13 and 3x − 2y = 0. Find the value of x.", option_a: "2", option_b: "3", option_c: "4", option_d: "5", correct_option: "A", marks: 2 },
+      { question_text: "The equation of a curve is y = x² − 4x + 3. Find the gradient of the curve at x = 3.", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B", marks: 4 }
     ],
     chemistry: [
       { question_text: "What is the valency of Oxygen?", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B" },
@@ -157,70 +187,374 @@ module.exports = {
     ]
   },
   SSS3: {
+    
     physics: [
-      { question_text: "A body moving with constant velocity has:", option_a: "Constant acceleration", option_b: "Zero acceleration", option_c: "Increasing acceleration", option_d: "Negative acceleration", correct_option: "B" },
-      { question_text: "The slope of a velocity-time graph represents:", option_a: "Distance", option_b: "Speed", option_c: "Acceleration", option_d: "Momentum", correct_option: "C" },
-      { question_text: "The area under a velocity-time graph gives:", option_a: "Acceleration", option_b: "Displacement", option_c: "Force", option_d: "Momentum", correct_option: "B" },
-      { question_text: "The SI unit of pressure is:", option_a: "Newton", option_b: "Pascal", option_c: "Joule", option_d: "Watt", correct_option: "B" },
-      { question_text: "Which instrument is used to measure atmospheric pressure?", option_a: "Thermometer", option_b: "Hydrometer", option_c: "Barometer", option_d: "Manometer", correct_option: "C" },
-      { question_text: "A force of 20 N acts on a body of mass 5 kg. The acceleration produced is:", option_a: "2 m/s²", option_b: "4 m/s²", option_c: "5 m/s²", option_d: "10 m/s²", correct_option: "B" },
-      { question_text: "Work is done when:", option_a: "A force acts without movement", option_b: "A force causes displacement", option_c: "An object is stationary", option_d: "An object has mass", correct_option: "B" },
-      { question_text: "The SI unit of power is:", option_a: "Joule", option_b: "Pascal", option_c: "Watt", option_d: "Newton", correct_option: "C" },
-      { question_text: "A machine with efficiency of 80% converts:", option_a: "80% of input work into useful output work", option_b: "20% of input work into useful output work", option_c: "100% of input work into heat", option_d: "No input work into output work", correct_option: "A" },
-      { question_text: "The momentum of a body is the product of:", option_a: "Mass and force", option_b: "Mass and velocity", option_c: "Force and acceleration", option_d: "Weight and velocity", correct_option: "B" },
-      { question_text: "Which of the following is a vector quantity?", option_a: "Speed", option_b: "Distance", option_c: "Velocity", option_d: "Time", correct_option: "C" },
-      { question_text: "The turning effect of a force is called:", option_a: "Pressure", option_b: "Torque", option_c: "Power", option_d: "Momentum", correct_option: "B" },
-      { question_text: "The principle of flotation states that:", option_a: "A floating body displaces its own weight of fluid", option_b: "Heavy objects always sink", option_c: "Objects float only in water", option_d: "Pressure decreases with depth", correct_option: "A" },
-      { question_text: "Heat is transferred from one part of a metal rod to another mainly by:", option_a: "Radiation", option_b: "Conduction", option_c: "Convection", option_d: "Reflection", correct_option: "B" },
-      { question_text: "The boiling point of pure water at standard atmospheric pressure is:", option_a: "0°C", option_b: "50°C", option_c: "100°C", option_d: "212°C", correct_option: "C" },
-      { question_text: "Which of the following is the best conductor of electricity?", option_a: "Rubber", option_b: "Plastic", option_c: "Copper", option_d: "Wood", correct_option: "C" },
-      { question_text: "The resistance of a conductor depends on its:", option_a: "Length only", option_b: "Material only", option_c: "Length, area and material", option_d: "Colour only", correct_option: "C" },
-      { question_text: "The unit of electrical resistance is:", option_a: "Volt", option_b: "Ampere", option_c: "Ohm", option_d: "Coulomb", correct_option: "C" },
-      { question_text: "An electric current of 2 A flows for 5 seconds. The quantity of charge transferred is:", option_a: "2 C", option_b: "5 C", option_c: "7 C", option_d: "10 C", correct_option: "D" },
-      { question_text: "The relationship between voltage (V), current (I), and resistance (R) is given by:", option_a: "V = IR", option_b: "V = I/R", option_c: "R = VI", option_d: "I = VR", correct_option: "A" },
-      { question_text: "The image formed by a plane mirror is:", option_a: "Real and inverted", option_b: "Virtual and upright", option_c: "Real and upright", option_d: "Virtual and inverted", correct_option: "B" },
-      { question_text: "The angle of incidence is always:", option_a: "Greater than the angle of reflection", option_b: "Equal to the angle of reflection", option_c: "Less than the angle of reflection", option_d: "Twice the angle of reflection", correct_option: "B" },
-      { question_text: "The splitting of white light into its component colours is called:", option_a: "Reflection", option_b: "Refraction", option_c: "Dispersion", option_d: "Diffraction", correct_option: "C" },
-      { question_text: "Which electromagnetic wave has the highest frequency?", option_a: "Radio waves", option_b: "Microwaves", option_c: "X-rays", option_d: "Gamma rays", correct_option: "D" },
-      { question_text: "The frequency of a wave is measured in:", option_a: "Metres", option_b: "Seconds", option_c: "Hertz", option_d: "Newtons", correct_option: "C" },
-      { question_text: "The time taken for one complete oscillation is called:", option_a: "Amplitude", option_b: "Period", option_c: "Frequency", option_d: "Wavelength", correct_option: "B" },
-      { question_text: "A body of mass 10 kg is lifted through a height of 5 m. Taking g = 10 m/s², the gain in potential energy is:", option_a: "50 J", option_b: "100 J", option_c: "500 J", option_d: "1000 J", correct_option: "C" },
-      { question_text: "A car travels at 20 m/s for 15 seconds. The distance covered is:", option_a: "150 m", option_b: "300 m", option_c: "350 m", option_d: "400 m", correct_option: "B" },
-      { question_text: "The efficiency of a machine is calculated as:", option_a: "Output work ÷ Input work × 100%", option_b: "Input work ÷ Output work × 100%", option_c: "Output force ÷ Input force × 100%", option_d: "Input energy × Output energy", correct_option: "A" },
-      { question_text: "If a force of 50 N moves an object through 4 m in the direction of the force, the work done is:", option_a: "46 J", option_b: "54 J", option_c: "200 J", option_d: "400 J", correct_option: "C" }
+      {
+        question_text: "Which electromagnetic wave has the longest wavelength?",
+        option_a: "Gamma rays",
+        option_b: "X-rays",
+        option_c: "Radio waves",
+        option_d: "Ultraviolet rays",
+        correct_option: "C",
+        marks: 1
+      },
+      {
+        question_text: "The force of gravitational attraction between two masses is directly proportional to their:",
+        option_a: "Sum",
+        option_b: "Product",
+        option_c: "Difference",
+        option_d: "Average",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "The SI unit of gravitational potential is:",
+        option_a: "N/kg",
+        option_b: "J/kg",
+        option_c: "N/m",
+        option_d: "J/m",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "According to Coulomb's law, the electrostatic force between two point charges varies inversely as the:",
+        option_a: "Distance",
+        option_b: "Square of the distance",
+        option_c: "Cube of the distance",
+        option_d: "Product of the charges",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "The SI unit of capacitance is:",
+        option_a: "Ohm",
+        option_b: "Volt",
+        option_c: "Farad",
+        option_d: "Coulomb",
+        correct_option: "C",
+        marks: 1
+      },
+      {
+        question_text: "Which of the following is a secondary cell?",
+        option_a: "Simple voltaic cell",
+        option_b: "Dry Leclanché cell",
+        option_c: "Lead-acid accumulator",
+        option_d: "Daniell cell",
+        correct_option: "C",
+        marks: 1
+      },
+      {
+        question_text: "During electrolysis, positive ions move towards the:",
+        option_a: "Anode",
+        option_b: "Cathode",
+        option_c: "Electrolyte surface",
+        option_d: "Power source",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "The SI unit of electrical resistivity is:",
+        option_a: "Ω",
+        option_b: "Ωm",
+        option_c: "Ω/m",
+        option_d: "S/m",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "The direction of force on a current-carrying conductor in a magnetic field is determined by:",
+        option_a: "Fleming's right-hand rule",
+        option_b: "Fleming's left-hand rule",
+        option_c: "Lenz's law",
+        option_d: "Ohm's law",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "An electric generator operates on the principle of:",
+        option_a: "Electrolysis",
+        option_b: "Electromagnetic induction",
+        option_c: "Thermal expansion",
+        option_d: "Electrostatic attraction",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "Two point charges of 2 μC and 3 μC are separated by a distance of 0.3 m in air. Calculate the electrostatic force between them. Take k = 9 × 10⁹ Nm²/C².",
+        option_a: "0.06 N",
+        option_b: "0.2 N",
+        option_c: "0.6 N",
+        option_d: "6.0 N",
+        correct_option: "C",
+        marks: 3
+      },
+      {
+        question_text: "A capacitor of capacitance 20 μF is connected to a 3 V supply. Calculate the charge stored.",
+        option_a: "6 μC",
+        option_b: "20 μC",
+        option_c: "60 μC",
+        option_d: "600 μC",
+        correct_option: "C",
+        marks: 3
+      },
+      {
+        question_text: "A wire of length 2 m and cross-sectional area 4 × 10⁻⁶ m² has a resistance of 5 Ω. Calculate its resistivity.",
+        option_a: "1 × 10⁻⁵ Ωm",
+        option_b: "2 × 10⁻⁵ Ωm",
+        option_c: "4 × 10⁻⁵ Ωm",
+        option_d: "5 × 10⁻⁵ Ωm",
+        correct_option: "A",
+        marks: 3
+      },
+      {
+        question_text: "A current of 2 A flows through a solution for 30 minutes. Calculate the mass of silver deposited if the electrochemical equivalent of silver is 0.0003 g/C.",
+        option_a: "0.36 g",
+        option_b: "0.72 g",
+        option_c: "1.08 g",
+        option_d: "2.16 g",
+        correct_option: "C",
+        marks: 3
+      },
+      {
+        question_text: "A transformer has 1,000 turns in its primary coil and 200 turns in its secondary coil. If the primary voltage is 240 V, calculate the secondary voltage.",
+        option_a: "24 V",
+        option_b: "48 V",
+        option_c: "120 V",
+        option_d: "480 V",
+        correct_option: "B",
+        marks: 3
+      },
+      {
+        question_text: "A body of mass 5 kg is lifted vertically through a height of 4 m. Calculate the gain in gravitational potential energy. Take g = 10 m/s².",
+        option_a: "50 J",
+        option_b: "100 J",
+        option_c: "200 J",
+        option_d: "400 J",
+        correct_option: "C",
+        marks: 3
+      },
+      {
+        question_text: "A cell of emf 12 V and internal resistance 1 Ω supplies a current of 2 A. Calculate its terminal potential difference.",
+        option_a: "8 V",
+        option_b: "10 V",
+        option_c: "12 V",
+        option_d: "14 V",
+        correct_option: "B",
+        marks: 3
+      },
+      {
+        question_text: "A coil of 200 turns experiences a change in magnetic flux of 0.04 Wb in 0.2 seconds. Calculate the magnitude of the induced emf.",
+        option_a: "20 V",
+        option_b: "40 V",
+        option_c: "60 V",
+        option_d: "80 V",
+        correct_option: "B",
+        marks: 3
+      },
+      {
+        question_text: "A transformer has an input power of 500 W and an output power of 400 W. Calculate its efficiency.",
+        option_a: "60%",
+        option_b: "70%",
+        option_c: "80%",
+        option_d: "90%",
+        correct_option: "C",
+        marks: 3
+      },
+      {
+        question_text: "A galvanometer has a resistance of 50 Ω and gives full-scale deflection at 2 mA. Calculate the resistance required in series to convert it into a 10 V voltmeter.",
+        option_a: "450 Ω",
+        option_b: "950 Ω",
+        option_c: "4,950 Ω",
+        option_d: "5,000 Ω",
+        correct_option: "C",
+        marks: 3
+      }
     ],
+
+    
     math: [
-      { question_text: "Solve: 5x - 7 = 18", option_a: "3", option_b: "4", option_c: "5", option_d: "6", correct_option: "C" },
-      { question_text: "Factorize: x² + 7x + 12", option_a: "(x + 2)(x + 5)", option_b: "(x + 3)(x + 4)", option_c: "(x + 6)(x + 2)", option_d: "(x + 1)(x + 12)", correct_option: "B" },
-      { question_text: "Evaluate: (3² × 2³)", option_a: "36", option_b: "54", option_c: "72", option_d: "108", correct_option: "C" },
-      { question_text: "The value of √625 is:", option_a: "15", option_b: "20", option_c: "25", option_d: "30", correct_option: "C" },
-      { question_text: "If y = 3x + 5, find y when x = 4.", option_a: "12", option_b: "15", option_c: "17", option_d: "20", correct_option: "C" },
-      { question_text: "Simplify: 2/3 + 5/6", option_a: "7/9", option_b: "3/2", option_c: "4/3", option_d: "5/6", correct_option: "B" },
-      { question_text: "Express 0.375 as a fraction in its simplest form.", option_a: "3/8", option_b: "5/8", option_c: "7/16", option_d: "1/4", correct_option: "A" },
-      { question_text: "A shirt costs ₦8,000. A discount of 15% is given. Find the discount.", option_a: "₦1,000", option_b: "₦1,200", option_c: "₦1,500", option_d: "₦800", correct_option: "B" },
-      { question_text: "Find the simple interest on ₦10,000 at 8% per annum for 3 years.", option_a: "₦2,000", option_b: "₦2,200", option_c: "₦2,400", option_d: "₦2,800", correct_option: "C" },
-      { question_text: "If the ratio of boys to girls is 3:5 and there are 40 students, how many are boys?", option_a: "12", option_b: "15", option_c: "18", option_d: "20", correct_option: "B" },
-      { question_text: "The sum of the interior angles of a pentagon is:", option_a: "360°", option_b: "540°", option_c: "720°", option_d: "900°", correct_option: "B" },
-      { question_text: "Find the area of a triangle with base 12 cm and height 9 cm.", option_a: "54 cm²", option_b: "96 cm²", option_c: "108 cm²", option_d: "42 cm²", correct_option: "A" },
-      { question_text: "The circumference of a circle with radius 7 cm is (Take π = 22/7):", option_a: "22 cm", option_b: "44 cm", option_c: "49 cm", option_d: "154 cm", correct_option: "B" },
-      { question_text: "Find the volume of a cube with side length 5 cm.", option_a: "25 cm³", option_b: "75 cm³", option_c: "100 cm³", option_d: "125 cm³", correct_option: "D" },
-      { question_text: "The Pythagorean theorem applies to:", option_a: "Equilateral triangles", option_b: "Right-angled triangles", option_c: "Isosceles triangles", option_d: "Scalene triangles", correct_option: "B" },
-      { question_text: "Find the value of x if 2x² = 50.", option_a: "±3", option_b: "±4", option_c: "±5", option_d: "±6", correct_option: "C" },
-      { question_text: "Simplify: (3x²)(2x³)", option_a: "5x⁵", option_b: "6x⁵", option_c: "6x⁶", option_d: "5x⁶", correct_option: "B" },
-      { question_text: "If log₁₀(1000) = ?", option_a: "2", option_b: "3", option_c: "4", option_d: "10", correct_option: "B" },
-      { question_text: "The gradient of the line joining (2,3) and (6,11) is:", option_a: "1", option_b: "2", option_c: "3", option_d: "4", correct_option: "B" },
-      { question_text: "Solve: 4x + 9 = 29", option_a: "3", option_b: "4", option_c: "5", option_d: "6", correct_option: "C" },
-      { question_text: "The mean of 8, 12, 10, 15 and 5 is:", option_a: "9", option_b: "10", option_c: "11", option_d: "12", correct_option: "B" },
-      { question_text: "The median of 3, 8, 9, 11, 15 is:", option_a: "8", option_b: "9", option_c: "10", option_d: "11", correct_option: "B" },
-      { question_text: "The probability of getting a head when a fair coin is tossed is:", option_a: "0", option_b: "1/4", option_c: "1/2", option_d: "1", correct_option: "C" },
-      { question_text: "A die is rolled once. What is the probability of getting an even number?", option_a: "1/6", option_b: "1/3", option_c: "1/2", option_d: "2/3", correct_option: "C" },
-      { question_text: "If 3 : x = 9 : 15, find x.", option_a: "4", option_b: "5", option_c: "6", option_d: "7", correct_option: "B" },
-      { question_text: "Expand: (x + 4)(x + 2)", option_a: "x² + 6x + 8", option_b: "x² + 8x + 6", option_c: "x² + 4x + 2", option_d: "x² + 2x + 8", correct_option: "A" },
-      { question_text: "Factorize: x² - 16", option_a: "(x - 8)(x + 2)", option_b: "(x - 4)(x + 4)", option_c: "(x - 2)(x + 8)", option_d: "(x - 16)(x + 1)", correct_option: "B" },
-      { question_text: "Solve: x² = 81", option_a: "±7", option_b: "±8", option_c: "±9", option_d: "9 only", correct_option: "C" },
-      { question_text: "Find the HCF of 24 and 36.", option_a: "6", option_b: "8", option_c: "10", option_d: "12", correct_option: "D" },
-      { question_text: "Find the LCM of 12 and 18.", option_a: "24", option_b: "36", option_c: "48", option_d: "72", correct_option: "B" }
+      {
+        question_text: "Simplify: (2³ × 2⁻¹) ÷ 2².",
+        option_a: "1/2",
+        option_b: "1",
+        option_c: "2",
+        option_d: "4",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "Simplify √50 − √8.",
+        option_a: "2√2",
+        option_b: "3√2",
+        option_c: "4√2",
+        option_d: "5√2",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "Rationalise the denominator of 5/√5.",
+        option_a: "√5",
+        option_b: "5√5",
+        option_c: "1/√5",
+        option_d: "√25",
+        correct_option: "A",
+        marks: 1
+      },
+      {
+        question_text: "Find the determinant of the matrix [[3, 2], [4, 3]].",
+        option_a: "1",
+        option_b: "5",
+        option_c: "9",
+        option_d: "17",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "If the determinant of [[x, 2], [3, 4]] is 10, find x.",
+        option_a: "2",
+        option_b: "3",
+        option_c: "4",
+        option_d: "5",
+        correct_option: "C",
+        marks: 1
+      },
+      {
+        question_text: "Solve x² − 9 = 0.",
+        option_a: "x = 3 only",
+        option_b: "x = −3 only",
+        option_c: "x = ±3",
+        option_d: "x = ±9",
+        correct_option: "C",
+        marks: 1
+      },
+      {
+        question_text: "Evaluate log₂32.",
+        option_a: "4",
+        option_b: "5",
+        option_c: "6",
+        option_d: "8",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "Simplify (√7 + √3)(√7 − √3).",
+        option_a: "4",
+        option_b: "10",
+        option_c: "√21",
+        option_d: "2",
+        correct_option: "A",
+        marks: 1
+      },
+      {
+        question_text: "Find the total surface area of a sphere of radius 7 cm. Take π = 22/7.",
+        option_a: "308 cm²",
+        option_b: "616 cm²",
+        option_c: "154 cm²",
+        option_d: "462 cm²",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "Latitude is measured as the angular distance of a place from the:",
+        option_a: "Prime Meridian",
+        option_b: "Equator",
+        option_c: "North Pole",
+        option_d: "International Date Line",
+        correct_option: "B",
+        marks: 1
+      },
+      {
+        question_text: "A sphere has a radius of 6 cm. Calculate its volume in terms of π.",
+        option_a: "288π cm³",
+        option_b: "144π cm³",
+        option_c: "216π cm³",
+        option_d: "432π cm³",
+        correct_option: "A",
+        marks: 3
+      },
+      {
+        question_text: "Find the inverse of the matrix [[2, 1], [3, 2]].",
+        option_a: "[[2, -1], [-3, 2]]",
+        option_b: "[[2, 1], [3, 2]]",
+        option_c: "[[1, 2], [2, 3]]",
+        option_d: "[[3, -1], [-2, 2]]",
+        correct_option: "A",
+        marks: 3
+      },
+      {
+        question_text: "Solve simultaneously: 2x + y = 7 and x − y = 2. Hence find x² + y².",
+        option_a: "10",
+        option_b: "13",
+        option_c: "17",
+        option_d: "25",
+        correct_option: "A",
+        marks: 3
+      },
+      {
+        question_text: "Two places lie on the same meridian at latitudes 30°N and 10°N. Calculate their approximate distance apart, taking 1° of latitude as 111 km.",
+        option_a: "1,110 km",
+        option_b: "2,220 km",
+        option_c: "3,330 km",
+        option_d: "4,440 km",
+        correct_option: "B",
+        marks: 3
+      },
+      {
+        question_text: "A sum of ₦200,000 is invested at 10% compound interest per annum for 2 years. Calculate the amount.",
+        option_a: "₦220,000",
+        option_b: "₦240,000",
+        option_c: "₦242,000",
+        option_d: "₦244,000",
+        correct_option: "C",
+        marks: 3
+      },
+      {
+        question_text: "Solve the equation √(x + 5) = 4.",
+        option_a: "9",
+        option_b: "11",
+        option_c: "16",
+        option_d: "21",
+        correct_option: "B",
+        marks: 3
+      },
+      {
+        question_text: "The surface area of a sphere is 154 cm². Find its radius, taking π = 22/7.",
+        option_a: "3.5 cm",
+        option_b: "7 cm",
+        option_c: "14 cm",
+        option_d: "21 cm",
+        correct_option: "A",
+        marks: 3
+      },
+      {
+        question_text: "Find the roots of the quadratic equation 2x² − 7x + 3 = 0.",
+        option_a: "3 and 1/2",
+        option_b: "−3 and −1/2",
+        option_c: "2 and 3",
+        option_d: "−2 and −3",
+        correct_option: "A",
+        marks: 3
+      },
+      {
+        question_text: "A hemisphere has radius 3 cm. Find its curved surface area in terms of π.",
+        option_a: "9π cm²",
+        option_b: "18π cm²",
+        option_c: "27π cm²",
+        option_d: "36π cm²",
+        correct_option: "B",
+        marks: 3
+      },
+      {
+        question_text: "A trader buys an article for ₦80,000 and sells it for ₦100,000. Calculate the percentage profit.",
+        option_a: "20%",
+        option_b: "25%",
+        option_c: "30%",
+        option_d: "40%",
+        correct_option: "B",
+        marks: 3
+      }
     ],
+
     chemistry: [
       { question_text: "Which of the following is a physical change?", option_a: "Burning paper", option_b: "Rusting iron", option_c: "Melting ice", option_d: "Digesting food", correct_option: "C" },
       { question_text: "The smallest particle of an element that retains its chemical properties is called:", option_a: "Molecule", option_b: "Atom", option_c: "Ion", option_d: "Electron", correct_option: "B" },

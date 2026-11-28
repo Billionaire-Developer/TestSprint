@@ -1,3 +1,4 @@
+
 const { createClient } = require("@libsql/client");
 const crypto = require("crypto");
 const { CLASSES } = require("./constants");
@@ -17,7 +18,10 @@ const client = createClient({
 
 async function dbRun(sql, args = []) {
   const result = await client.execute({ sql, args });
-  return { lastInsertRowid: Number(result.lastInsertRowid), changes: result.rowsAffected };
+  return {
+    lastInsertRowid: Number(result.lastInsertRowid),
+    changes: result.rowsAffected
+  };
 }
 
 async function dbGet(sql, args = []) {
@@ -37,11 +41,42 @@ async function tableColumns(table) {
 
 async function computeSubjectHash(className, subject) {
   const rows = await dbAll(
-    `SELECT id, question_text, option_a, option_b, option_c, option_d, correct_option
-     FROM questions WHERE class_name = ? AND subject = ? ORDER BY id`,
+    `SELECT id, question_text, option_a, option_b, option_c, option_d,
+            correct_option, marks
+     FROM questions
+     WHERE class_name = ? AND subject = ?
+     ORDER BY id`,
     [className, subject]
   );
-  return crypto.createHash("sha256").update(JSON.stringify(rows)).digest("hex");
+
+  return crypto
+    .createHash("sha256")
+    .update(JSON.stringify(rows))
+    .digest("hex");
+}
+
+async function insertQuestionRows(executor, className, subject, rows) {
+  for (const row of rows) {
+    await executor.execute({
+      sql: `INSERT INTO questions (
+              subject, class_name, question_text,
+              option_a, option_b, option_c, option_d,
+              correct_option, marks
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: [
+        subject,
+        className,
+        row.question_text,
+        row.option_a,
+        row.option_b,
+        row.option_c,
+        row.option_d,
+        row.correct_option,
+        row.marks ?? 1
+      ]
+    });
+  }
 }
 
 async function initDb() {
@@ -106,59 +141,120 @@ async function initDb() {
     )
   `);
 
+  // Add missing user columns.
   const userColumns = await tableColumns("users");
+
   if (!userColumns.includes("class_name")) {
     await client.execute("ALTER TABLE users ADD COLUMN class_name TEXT");
   }
+
   if (!userColumns.includes("school_name")) {
     await client.execute("ALTER TABLE users ADD COLUMN school_name TEXT");
   }
+
   if (!userColumns.includes("phone_number")) {
     await client.execute("ALTER TABLE users ADD COLUMN phone_number TEXT");
   }
+
   if (!userColumns.includes("is_admin")) {
-    await client.execute("ALTER TABLE users ADD COLUMN is_admin INTEGER DEFAULT 0");
+    await client.execute(
+      "ALTER TABLE users ADD COLUMN is_admin INTEGER DEFAULT 0"
+    );
   }
 
+  // Add missing result columns.
   const resultColumns = await tableColumns("results");
+
   if (!resultColumns.includes("version_hash")) {
     await client.execute("ALTER TABLE results ADD COLUMN version_hash TEXT");
   }
+
   if (!resultColumns.includes("details_json")) {
     await client.execute("ALTER TABLE results ADD COLUMN details_json TEXT");
   }
+
   if (!resultColumns.includes("class_name")) {
     await client.execute("ALTER TABLE results ADD COLUMN class_name TEXT");
   }
 
+  // Add missing question columns.
   const questionColumns = await tableColumns("questions");
+
   if (!questionColumns.includes("class_name")) {
     await client.execute("ALTER TABLE questions ADD COLUMN class_name TEXT");
   }
 
-  // Seed questions per (class, subject) — each class has its OWN distinct
-  // question bank, defined in seedData.js. Only fills in combos with no
-  // questions yet, so edits to seedData.js are additive, never overwrite
-  // existing content.
+  if (!questionColumns.includes("marks")) {
+    await client.execute(
+      "ALTER TABLE questions ADD COLUMN marks INTEGER NOT NULL DEFAULT 1"
+    );
+  }
+
+  // Seed questions for each class and subject.
   for (const className of CLASSES) {
     const subjectsForClass = seedBank[className] || {};
+
     for (const [subject, rows] of Object.entries(subjectsForClass)) {
       const existing = await dbGet(
-        "SELECT COUNT(*) as c FROM questions WHERE class_name = ? AND subject = ?",
+        `SELECT COUNT(*) AS c
+         FROM questions
+         WHERE class_name = ? AND subject = ?`,
         [className, subject]
       );
-      if (Number(existing.c) === 0) {
-        for (const row of rows) {
-          await dbRun(
-            `INSERT INTO questions (subject, class_name, question_text, option_a, option_b, option_c, option_d, correct_option)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-            [subject, className, row.question_text, row.option_a, row.option_b, row.option_c, row.option_d, row.correct_option]
+
+      const existingCount = Number(existing.c);
+
+      // Only replace these two SSS3 banks when their question count differs
+      // from the updated seed data.
+      const isUpdatedSSS3Bank =
+        className === "SSS3" &&
+        ["math", "physics"].includes(subject) &&
+        existingCount !== rows.length;
+
+      if (existingCount === 0) {
+        await insertQuestionRows(client, className, subject, rows);
+
+        console.log(
+          `Seeded ${rows.length} questions for ${className} / ${subject}`
+        );
+      } else if (isUpdatedSSS3Bank) {
+        const transaction = await client.transaction("write");
+
+        try {
+          await transaction.execute({
+            sql: `DELETE FROM questions
+                  WHERE class_name = ? AND subject = ?`,
+            args: [className, subject]
+          });
+
+          await insertQuestionRows(
+            transaction,
+            className,
+            subject,
+            rows
           );
+
+          await transaction.commit();
+
+          console.log(
+            `Updated ${className} / ${subject}: ` +
+            `${existingCount} old questions replaced with ${rows.length} new questions`
+          );
+        } catch (error) {
+          await transaction.rollback();
+          throw error;
         }
-        console.log(`Seeded questions for ${className} / ${subject}`);
       }
     }
   }
+
+  console.log("Database initialization completed.");
 }
 
-module.exports = { dbRun, dbGet, dbAll, computeSubjectHash, initDb };
+module.exports = {
+  dbRun,
+  dbGet,
+  dbAll,
+  computeSubjectHash,
+  initDb
+};
