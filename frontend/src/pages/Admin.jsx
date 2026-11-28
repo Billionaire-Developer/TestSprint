@@ -4,11 +4,22 @@ import { api } from "../api";
 import { CLASSES, SCHOOLS } from "../constants";
 
 function downloadCsv(students) {
-  const rows = [["Username", "Class", "School", "Phone", "Subject", "Score", "Total", "Date"]];
+  const rows = [
+    ["Username", "Class", "School", "Phone", "Subject", "Score", "Total", "Date"],
+  ];
 
   for (const s of students) {
-    if (s.attempts.length === 0) {
-      rows.push([s.username, s.class_name || "", s.school_name || "", s.phone_number || "", "", "", "", ""]);
+    if (!s.attempts || s.attempts.length === 0) {
+      rows.push([
+        s.username,
+        s.class_name || "",
+        s.school_name || "",
+        s.phone_number || "",
+        "",
+        "",
+        "",
+        "",
+      ]);
     } else {
       for (const a of s.attempts) {
         rows.push([
@@ -19,21 +30,30 @@ function downloadCsv(students) {
           a.subject,
           a.score,
           a.total_questions,
-          new Date(a.taken_at).toLocaleString()
+          new Date(a.taken_at).toLocaleString(),
         ]);
       }
     }
   }
 
   const csv = rows
-    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+    .map((row) =>
+      row
+        .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+        .join(",")
+    )
     .join("\n");
 
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;",
+  });
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
+
   link.href = url;
   link.download = `test-scores-${new Date().toISOString().slice(0, 10)}.csv`;
+
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -44,16 +64,19 @@ export default function Admin() {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [expandedId, setExpandedId] = useState(null);
   const [search, setSearch] = useState("");
   const [collapsedSchools, setCollapsedSchools] = useState({});
 
+  // Password reset
   const [resetForId, setResetForId] = useState(null);
   const [newPassword, setNewPassword] = useState("");
   const [resetStatus, setResetStatus] = useState("");
   const [resetSuccess, setResetSuccess] = useState(false);
   const [resetting, setResetting] = useState(false);
 
+  // Class change
   const [classForId, setClassForId] = useState(null);
   const [newClass, setNewClass] = useState("");
   const [classStatus, setClassStatus] = useState("");
@@ -66,6 +89,11 @@ export default function Admin() {
   const [clearStatus, setClearStatus] = useState("");
   const [clearing, setClearing] = useState(false);
 
+  // Delete student
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteStatus, setDeleteStatus] = useState("");
+  const [deleteSuccess, setDeleteSuccess] = useState(false);
+
   useEffect(() => {
     loadStudents();
   }, []);
@@ -76,7 +104,7 @@ export default function Admin() {
 
     try {
       const data = await api.getAdminStudents();
-      setStudents(data.students);
+      setStudents(data.students || []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -119,18 +147,63 @@ export default function Admin() {
     }
   }
 
+  async function handleDeleteStudent(student) {
+    const confirmed = window.confirm(
+      `PERMANENTLY DELETE ${student.username}?\n\n` +
+      "This will delete their student account and all their test results.\n\n" +
+      "This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    setDeletingId(student.id);
+    setDeleteStatus("");
+    setDeleteSuccess(false);
+
+    try {
+      await api.adminDeleteStudent(student.id);
+
+      setStudents((prev) =>
+        prev.filter((s) => s.id !== student.id)
+      );
+
+      setExpandedId(null);
+      setResetForId(null);
+      setClassForId(null);
+
+      setDeleteStatus(
+        `${student.username}'s account and test history were successfully deleted.`
+      );
+
+      setDeleteSuccess(true);
+    } catch (err) {
+      setDeleteStatus(
+        `Could not delete student: ${err.message}`
+      );
+
+      setDeleteSuccess(false);
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   function toggleExpand(id) {
     setExpandedId((prev) => (prev === id ? null : id));
+
     setResetForId(null);
     setResetStatus("");
     setResetSuccess(false);
+
     setClassForId(null);
     setClassStatus("");
     setClassSuccess(false);
   }
 
   function toggleSchoolCollapse(school) {
-    setCollapsedSchools((prev) => ({ ...prev, [school]: !prev[school] }));
+    setCollapsedSchools((prev) => ({
+      ...prev,
+      [school]: !prev[school],
+    }));
   }
 
   function startReset(id) {
@@ -142,12 +215,17 @@ export default function Admin() {
 
   async function handleResetSubmit(e, userId) {
     e.preventDefault();
+
     setResetting(true);
     setResetStatus("");
 
     try {
       await api.adminResetPassword(userId, newPassword);
-      setResetStatus("Password updated. Tell the student their new password directly.");
+
+      setResetStatus(
+        "Password updated. Tell the student their new password directly."
+      );
+
       setResetSuccess(true);
       setNewPassword("");
     } catch (err) {
@@ -167,6 +245,7 @@ export default function Admin() {
 
   async function handleClassSubmit(e, userId) {
     e.preventDefault();
+
     setSavingClass(true);
     setClassStatus("");
 
@@ -174,7 +253,11 @@ export default function Admin() {
       await api.adminSetClass(userId, newClass);
 
       setStudents((prev) =>
-        prev.map((s) => (s.id === userId ? { ...s, class_name: newClass } : s))
+        prev.map((s) =>
+          s.id === userId
+            ? { ...s, class_name: newClass }
+            : s
+        )
       );
 
       setClassStatus("Class updated.");
@@ -193,19 +276,24 @@ export default function Admin() {
     const filtered = query
       ? students.filter(
           (s) =>
-            s.username.toLowerCase().includes(query) ||
+            (s.username || "").toLowerCase().includes(query) ||
             (s.class_name || "").toLowerCase().includes(query)
         )
       : students;
 
     const groups = {};
-    for (const school of SCHOOLS) groups[school] = [];
+
+    for (const school of SCHOOLS) {
+      groups[school] = [];
+    }
+
     groups["Unassigned"] = [];
 
     for (const s of filtered) {
-      const key = s.school_name && SCHOOLS.includes(s.school_name)
-        ? s.school_name
-        : "Unassigned";
+      const key =
+        s.school_name && SCHOOLS.includes(s.school_name)
+          ? s.school_name
+          : "Unassigned";
 
       groups[key].push(s);
     }
@@ -219,23 +307,40 @@ export default function Admin() {
     return groups;
   }, [students, search]);
 
-  if (loading) return <p>Loading students...</p>;
-  if (error) return <p className="error">{error}</p>;
+  if (loading) {
+    return <p>Loading students...</p>;
+  }
+
+  if (error) {
+    return <p className="error">{error}</p>;
+  }
 
   return (
     <div className="admin">
       <div className="admin-header-row">
         <div>
           <h1>Students</h1>
+
           <p className="discovery-subtitle">
-            {students.length} registered student{students.length === 1 ? "" : "s"}, grouped by school.
+            {students.length} registered student
+            {students.length === 1 ? "" : "s"}, grouped by school.
           </p>
         </div>
 
-        <button className="secondary-btn" onClick={() => downloadCsv(students)}>
+        <button
+          className="secondary-btn"
+          onClick={() => downloadCsv(students)}
+        >
           Export all scores (CSV)
         </button>
       </div>
+
+      {/* DELETE STATUS */}
+      {deleteStatus && (
+        <p className={deleteSuccess ? "saved-msg" : "error"}>
+          {deleteStatus}
+        </p>
+      )}
 
       {/* CLEAR TEST RESULTS */}
       <div className="admin-reset-section">
@@ -256,6 +361,7 @@ export default function Admin() {
             required
           >
             <option value="">Select class</option>
+
             {CLASSES.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -284,12 +390,19 @@ export default function Admin() {
         </form>
 
         {clearStatus && (
-          <p className={clearStatus.startsWith("Success") ? "saved-msg" : "error"}>
+          <p
+            className={
+              clearStatus.startsWith("Success")
+                ? "saved-msg"
+                : "error"
+            }
+          >
             {clearStatus}
           </p>
         )}
       </div>
 
+      {/* SEARCH */}
       <input
         className="admin-search"
         type="text"
@@ -298,6 +411,7 @@ export default function Admin() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      {/* STUDENTS GROUPED BY SCHOOL */}
       {Object.entries(grouped).map(([school, group]) => {
         if (group.length === 0) return null;
 
@@ -309,8 +423,13 @@ export default function Admin() {
               className="school-group-header"
               onClick={() => toggleSchoolCollapse(school)}
             >
-              <span>{collapsed ? "▶" : "▼"} {school}</span>
-              <span className="school-group-count">{group.length}</span>
+              <span>
+                {collapsed ? "▶" : "▼"} {school}
+              </span>
+
+              <span className="school-group-count">
+                {group.length}
+              </span>
             </button>
 
             {!collapsed && (
@@ -335,13 +454,16 @@ export default function Admin() {
                           <td>{s.username}</td>
                           <td>{s.class_name || "—"}</td>
                           <td>{s.phone_number || "—"}</td>
-                          <td>{new Date(s.created_at).toLocaleDateString()}</td>
+                          <td>
+                            {new Date(s.created_at).toLocaleDateString()}
+                          </td>
                         </tr>
 
                         {expandedId === s.id && (
                           <tr>
                             <td colSpan={4} className="admin-expand-cell">
-                              {s.attempts.length === 0 ? (
+                              {/* TEST HISTORY */}
+                              {!s.attempts || s.attempts.length === 0 ? (
                                 <p className="admin-no-attempts">
                                   No tests taken yet.
                                 </p>
@@ -359,36 +481,52 @@ export default function Admin() {
                                     {s.attempts.map((a, idx) => (
                                       <tr key={idx}>
                                         <td>{a.subject}</td>
+
                                         <td>
                                           {a.score} / {a.total_questions}
                                         </td>
-                                        <td>{new Date(a.taken_at).toLocaleString()}</td>
+
+                                        <td>
+                                          {new Date(a.taken_at).toLocaleString()}
+                                        </td>
                                       </tr>
                                     ))}
                                   </tbody>
                                 </table>
                               )}
 
+                              {/* PASSWORD MANAGEMENT */}
                               <div className="admin-reset-section">
-                                <p className="admin-section-label">Password</p>
+                                <p className="admin-section-label">
+                                  Password
+                                </p>
 
                                 {resetForId === s.id ? (
                                   <form
                                     className="admin-reset-form"
-                                    onSubmit={(e) => handleResetSubmit(e, s.id)}
+                                    onSubmit={(e) =>
+                                      handleResetSubmit(e, s.id)
+                                    }
                                   >
                                     <input
                                       type="text"
                                       placeholder="New password (min 4 chars)"
                                       value={newPassword}
-                                      onChange={(e) => setNewPassword(e.target.value)}
+                                      onChange={(e) =>
+                                        setNewPassword(e.target.value)
+                                      }
                                       minLength={4}
                                       required
                                       onClick={(e) => e.stopPropagation()}
                                     />
 
-                                    <button type="submit" disabled={resetting}>
-                                      {resetting ? "Saving..." : "Set new password"}
+                                    <button
+                                      type="submit"
+                                      disabled={resetting}
+                                    >
+                                      {resetting
+                                        ? "Saving..."
+                                        : "Set new password"}
                                     </button>
 
                                     <button
@@ -415,23 +553,36 @@ export default function Admin() {
                                 )}
 
                                 {resetForId === s.id && resetStatus && (
-                                  <p className={resetSuccess ? "saved-msg" : "error"}>
+                                  <p
+                                    className={
+                                      resetSuccess
+                                        ? "saved-msg"
+                                        : "error"
+                                    }
+                                  >
                                     {resetStatus}
                                   </p>
                                 )}
                               </div>
 
+                              {/* CLASS MANAGEMENT */}
                               <div className="admin-reset-section">
-                                <p className="admin-section-label">Class</p>
+                                <p className="admin-section-label">
+                                  Class
+                                </p>
 
                                 {classForId === s.id ? (
                                   <form
                                     className="admin-reset-form"
-                                    onSubmit={(e) => handleClassSubmit(e, s.id)}
+                                    onSubmit={(e) =>
+                                      handleClassSubmit(e, s.id)
+                                    }
                                   >
                                     <select
                                       value={newClass}
-                                      onChange={(e) => setNewClass(e.target.value)}
+                                      onChange={(e) =>
+                                        setNewClass(e.target.value)
+                                      }
                                       onClick={(e) => e.stopPropagation()}
                                       required
                                     >
@@ -446,8 +597,13 @@ export default function Admin() {
                                       ))}
                                     </select>
 
-                                    <button type="submit" disabled={savingClass}>
-                                      {savingClass ? "Saving..." : "Set class"}
+                                    <button
+                                      type="submit"
+                                      disabled={savingClass}
+                                    >
+                                      {savingClass
+                                        ? "Saving..."
+                                        : "Set class"}
                                     </button>
 
                                     <button
@@ -474,10 +630,42 @@ export default function Admin() {
                                 )}
 
                                 {classForId === s.id && classStatus && (
-                                  <p className={classSuccess ? "saved-msg" : "error"}>
+                                  <p
+                                    className={
+                                      classSuccess
+                                        ? "saved-msg"
+                                        : "error"
+                                    }
+                                  >
                                     {classStatus}
                                   </p>
                                 )}
+                              </div>
+
+                              {/* DELETE STUDENT */}
+                              <div className="admin-reset-section admin-danger-zone">
+                                <p className="admin-section-label">
+                                  Danger Zone
+                                </p>
+
+                                <p>
+                                  Permanently delete this student's account
+                                  and all associated test results.
+                                </p>
+
+                                <button
+                                  type="button"
+                                  className="danger-btn"
+                                  disabled={deletingId === s.id}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleDeleteStudent(s);
+                                  }}
+                                >
+                                  {deletingId === s.id
+                                    ? "Deleting..."
+                                    : "Delete Student"}
+                                </button>
                               </div>
                             </td>
                           </tr>

@@ -10,6 +10,7 @@ const router = express.Router();
 
 // ---------- Student management ----------
 
+// Get all students and their test attempts
 router.get("/students", requireAuth, requireAdmin, async (req, res) => {
   try {
     const users = await dbAll(
@@ -37,6 +38,52 @@ router.get("/students", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Delete a student and their test results
+router.delete("/students/:id", requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = await dbGet(
+      "SELECT id, username, is_admin FROM users WHERE id = ?",
+      [id]
+    );
+
+    if (!user) {
+      return res.status(404).json({ error: "Student not found" });
+    }
+
+    // Prevent deletion of administrator accounts.
+    if (Number(user.is_admin) === 1) {
+      return res.status(403).json({
+        error: "Admin accounts cannot be deleted through this action."
+      });
+    }
+
+    // Delete the student's test results first.
+    await dbRun(
+      "DELETE FROM results WHERE user_id = ?",
+      [id]
+    );
+
+    // Delete the student account.
+    await dbRun(
+      "DELETE FROM users WHERE id = ?",
+      [id]
+    );
+
+    res.json({
+      success: true,
+      message: `${user.username}'s account and test history have been deleted.`
+    });
+  } catch (err) {
+    console.error("Delete student error:", err);
+    res.status(500).json({
+      error: "Failed to delete student account"
+    });
+  }
+});
+
+// Reset student password
 router.post("/students/:id/reset-password", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -48,7 +95,10 @@ router.post("/students/:id/reset-password", requireAuth, requireAdmin, async (re
       });
     }
 
-    const user = await dbGet("SELECT id FROM users WHERE id = ?", [id]);
+    const user = await dbGet(
+      "SELECT id FROM users WHERE id = ?",
+      [id]
+    );
 
     if (!user) {
       return res.status(404).json({ error: "Student not found" });
@@ -68,6 +118,7 @@ router.post("/students/:id/reset-password", requireAuth, requireAdmin, async (re
   }
 });
 
+// Change student class
 router.post("/students/:id/set-class", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -77,7 +128,10 @@ router.post("/students/:id/set-class", requireAuth, requireAdmin, async (req, re
       return res.status(400).json({ error: "Invalid class name" });
     }
 
-    const user = await dbGet("SELECT id FROM users WHERE id = ?", [id]);
+    const user = await dbGet(
+      "SELECT id FROM users WHERE id = ?",
+      [id]
+    );
 
     if (!user) {
       return res.status(404).json({ error: "Student not found" });
@@ -113,9 +167,7 @@ router.post("/reset-questions", requireAuth, requireAdmin, async (req, res) => {
 
 // ---------- Test results management ----------
 
-// DELETE /api/admin/results
-// Clear results by class, subject, or all results.
-
+// Clear results by class, subject, or all results
 router.delete("/results", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { className, subject, confirmAll } = req.body || {};
@@ -169,6 +221,7 @@ router.delete("/results", requireAuth, requireAdmin, async (req, res) => {
 
 // ---------- Notes management ----------
 
+// Get notes
 router.get("/notes", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { class: classFilter, subject: subjectFilter } = req.query;
@@ -206,6 +259,7 @@ router.get("/notes", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Create note
 router.post("/notes", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { subject, className, title, content } = req.body;
@@ -233,6 +287,7 @@ router.post("/notes", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Update note
 router.put("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -272,6 +327,7 @@ router.put("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Delete note
 router.delete("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -296,6 +352,7 @@ router.delete("/notes/:id", requireAuth, requireAdmin, async (req, res) => {
 
 // ---------- Video management ----------
 
+// Get videos
 router.get("/videos", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { class: classFilter, subject: subjectFilter } = req.query;
@@ -334,6 +391,7 @@ router.get("/videos", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Create video
 router.post("/videos", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { subject, className, title, videoUrl, description } = req.body;
@@ -363,6 +421,7 @@ router.post("/videos", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Update video
 router.put("/videos/:id", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -409,6 +468,7 @@ router.put("/videos/:id", requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
+// Delete video
 router.delete("/videos/:id", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;

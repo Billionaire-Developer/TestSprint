@@ -116,6 +116,12 @@ export const api = {
       body: JSON.stringify({ schoolName }),
     }),
 
+  // Permanently delete a student's account and test history
+  adminDeleteStudent: (userId) =>
+    request(`/admin/students/${userId}`, {
+      method: "DELETE",
+    }),
+
   // --- Admin: Clear Test Results ---
 
   adminClearResults: (className, subject) =>
